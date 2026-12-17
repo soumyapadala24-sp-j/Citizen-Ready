@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Citizen Ready - Application Form</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            color: #172033;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef4ff,
+                    #f8fbff
+                );
+        }
+
+        .page {
+            min-height: 100vh;
+
+            padding:
+                35px 5%;
+        }
+
+        .container {
+            width: 100%;
+
+            max-width: 1050px;
+
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            gap: 12px;
+
+            margin-bottom: 25px;
+
+            flex-wrap: wrap;
+        }
+
+        .top-btn,
+        .language-select {
+
+            border:
+                1px solid #dbe3f0;
+
+            background:
+                white;
+
+            color:
+                #2563eb;
+
+            padding:
+                11px 15px;
+
+            border-radius:
+                10px;
+
+            font-weight:
+                bold;
+
+            cursor:
+                pointer;
+        }
+
+        .card {
+
+            background:
+                white;
+
+            border-radius:
+                30px;
+
+            padding:
+                40px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,.10);
+        }
+
+        .service-badge {
+
+            display:
+                inline-block;
+
+            background:
+                #eff6ff;
+
+            color:
+                #2563eb;
+
+            padding:
+                10px 16px;
+
+            border-radius:
+                12px;
+
+            font-weight:
+                bold;
+
+            margin-bottom:
+                20px;
+        }
+
+        h1 {
+
+            font-size:
+                38px;
+
+            margin:
+                0 0 10px;
+        }
+
+        .description {
+
+            color:
+                #64748b;
+
+            font-size:
+                17px;
+
+            line-height:
+                1.6;
+
+            margin-bottom:
+                30px;
+        }
+
+        .section {
+
+            background:
+                #f8fafc;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius:
+                20px;
+
+            padding:
+                25px;
+
+            margin-top:
+                22px;
+        }
+
+        .section h2 {
+
+            margin-top:
+                0;
+
+            margin-bottom:
+                20px;
+
+            font-size:
+                22px;
+        }
+
+        .grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:
+                18px;
+        }
+
+        .field {
+
+            display:
+                flex;
+
+            flex-direction:
+                column;
+
+            gap:
+                7px;
+        }
+
+        .field.full {
+
+            grid-column:
+                1 / -1;
+        }
+
+        .field label {
+
+            font-weight:
+                bold;
+        }
+
+        .field input,
+        .field textarea {
+
+            width:
+                100%;
+
+            padding:
+                13px;
+
+            border:
+                1px solid #dbe3f0;
+
+            border-radius:
+                11px;
+
+            background:
+                white;
+
+            font-size:
+                15px;
+
+            outline:
+                none;
+        }
+
+        .field textarea {
+
+            min-height:
+                110px;
+
+            resize:
+                vertical;
+        }
+
+        .field input:focus,
+        .field textarea:focus {
+
+            border-color:
+                #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37,99,235,.08);
+        }
+
+        .source {
+
+            font-size:
+                12px;
+
+            color:
+                #64748b;
+        }
+
+        .source.found {
+
+            color:
+                #15803d;
+        }
+
+        .source.missing {
+
+            color:
+                #d97706;
+        }
+
+        .summary {
+
+            margin-top:
+                22px;
+
+            padding:
+                20px;
+
+            background:
+                #eff6ff;
+
+            color:
+                #1e3a8a;
+
+            border-radius:
+                15px;
+
+            line-height:
+                1.7;
+        }
+
+        .actions {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap:
+                15px;
+
+            margin-top:
+                30px;
+        }
+
+        .action {
+
+            border:
+                none;
+
+            padding:
+                15px;
+
+            border-radius:
+                13px;
+
+            font-size:
+                16px;
+
+            font-weight:
+                bold;
+
+            cursor:
+                pointer;
+        }
+
+        .back {
+
+            background:
+                #f1f5f9;
+
+            color:
+                #2563eb;
+        }
+
+        .confirm {
+
+            background:
+                #2563eb;
+
+            color:
+                white;
+        }
+
+        .confirm:hover {
+
+            background:
+                #1d4ed8;
+        }
+
+        .success {
+
+            display:
+                none;
+
+            margin-top:
+                25px;
+
+            padding:
+                18px;
+
+            background:
+                #ecfdf5;
+
+            border:
+                1px solid #a7f3d0;
+
+            color:
+                #047857;
+
+            border-radius:
+                15px;
+
+            text-align:
+                center;
+
+            font-weight:
+                bold;
+
+            line-height:
+                1.7;
+        }
+
+        .success.show {
+
+            display:
+                block;
+        }
+
+        .error {
+
+            display:
+                none;
+
+            margin-top:
+                20px;
+
+            padding:
+                15px;
+
+            background:
+                #fef2f2;
+
+            border:
+                1px solid #fecaca;
+
+            color:
+                #b91c1c;
+
+            border-radius:
+                12px;
+
+            text-align:
+                center;
+
+            font-weight:
+                bold;
+        }
+
+        .error.show {
+
+            display:
+                block;
+        }
+
+        @media (max-width:700px) {
+
+            .card {
+
+                padding:
+                    25px 18px;
+            }
+
+            .grid,
+            .actions {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+            .field.full {
+
+                grid-column:
+                    auto;
+            }
+
+            .topbar {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+    <div class="container">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <button
+                id="backButton"
+                class="top-btn"
+                type="button"
+            >
+                ← Back
+            </button>
+
+
+            <div>
+
+                <button
+                    id="voiceButton"
+                    class="top-btn"
+                    type="button"
+                >
+                    🎤 Voice
+                </button>
+
+
+                <button
+                    id="manualButton"
+                    class="top-btn"
+                    type="button"
+                >
+                    🖱️ Manual
+                </button>
+
+
+                <select
+                    id="languageSelector"
+                    class="language-select"
+                >
+
+                    <option value="English">
+                        🇬🇧 English
+                    </option>
+
+                    <option value="Telugu">
+                        🇮🇳 తెలుగు
+                    </option>
+
+                    <option value="Hindi">
+                        🇮🇳 हिन्दी
+                    </option>
+
+                    <option value="Tamil">
+                        🇮🇳 தமிழ்
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- MAIN CARD -->
+
+        <div class="card">
+
+
+            <div
+                id="serviceBadge"
+                class="service-badge"
+            >
+                📋 Selected Service
+            </div>
+
+
+            <h1 id="title">
+                Application Form
+            </h1>
+
+
+            <p
+                id="description"
+                class="description"
+            >
+                Your document information and provided
+                details have been used to prepare this form.
+                Review and edit before confirming.
+            </p>
+
+
+            <!-- PERSONAL DETAILS -->
+
+            <div class="section">
+
+                <h2 id="personalTitle">
+                    👤 Personal Information
+                </h2>
+
+
+                <div class="grid">
+
+
+                    <div class="field">
+
+                        <label id="nameLabel">
+                            Name
+                        </label>
+
+                        <input
+                            id="nameField"
+                            type="text"
+                        >
+
+                        <div
+                            id="nameSource"
+                            class="source"
+                        >
+                            From OCR document
+                        </div>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label id="dobLabel">
+                            Date of Birth
+                        </label>
+
+                        <input
+                            id="dobField"
+                            type="text"
+                        >
+
+                        <div
+                            id="dobSource"
+                            class="source"
+                        >
+                            From OCR document
+                        </div>
+
+                    </div>
+
+
+                    <div class="field full">
+
+                        <label id="addressLabel">
+                            Address
+                        </label>
+
+                        <textarea
+                            id="addressField"
+                        ></textarea>
+
+                        <div
+                            id="addressSource"
+                            class="source"
+                        >
+                            From OCR document
+                        </div>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label id="mobileLabel">
+                            Mobile Number
+                        </label>
+
+                        <input
+                            id="mobileField"
+                            type="tel"
+                            maxlength="10"
+                        >
+
+                        <div
+                            id="mobileSource"
+                            class="source"
+                        >
+                            User provided
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="emailContainer"
+                        class="field"
+                    >
+
+                        <label id="emailLabel">
+                            Email Address
+                        </label>
+
+                        <input
+                            id="emailField"
+                            type="email"
+                        >
+
+                        <div
+                            id="emailSource"
+                            class="source"
+                        >
+                            User provided
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="occupationContainer"
+                        class="field"
+                    >
+
+                        <label id="occupationLabel">
+                            Occupation
+                        </label>
+
+                        <input
+                            id="occupationField"
+                            type="text"
+                        >
+
+                        <div
+                            id="occupationSource"
+                            class="source"
+                        >
+                            User provided
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SERVICE DETAILS -->
+
+            <div class="section">
+
+                <h2 id="serviceTitle">
+                    📄 Service Information
+                </h2>
+
+
+                <div class="grid">
+
+
+                    <div
+                        id="incomeContainer"
+                        class="field full"
+                    >
+
+                        <label id="incomeLabel">
+                            Income Details
+                        </label>
+
+                        <textarea
+                            id="incomeField"
+                        ></textarea>
+
+                        <div
+                            id="incomeSource"
+                            class="source"
+                        >
+                            User provided
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="purposeContainer"
+                        class="field full"
+                    >
+
+                        <label id="purposeLabel">
+                            Purpose
+                        </label>
+
+                        <textarea
+                            id="purposeField"
+                        ></textarea>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- REVIEW -->
+
+            <div class="summary">
+
+                <strong id="reviewHeading">
+                    ✅ Review
+                </strong>
+
+                <br>
+
+                <span id="reviewText">
+                    Please review all information before
+                    confirming the application.
+                </span>
+
+            </div>
+
+
+            <!-- ERROR -->
+
+            <div
+                id="errorBox"
+                class="error"
+            ></div>
+
+
+            <!-- ACTIONS -->
+
+            <div class="actions">
+
+
+                <button
+                    id="backToApplication"
+                    class="action back"
+                    type="button"
+                >
+                    ← Back
+                </button>
+
+
+                <button
+                    id="confirmButton"
+                    class="action confirm"
+                    type="button"
+                >
+                    ✅ Review & Confirm
+                </button>
+
+            </div>
+
+
+            <!-- SUCCESS -->
+
+            <div
+                id="successBox"
+                class="success"
+            >
+
+                <div>
+                    ✅ Application information confirmed successfully.
+                </div>
+
+                <br>
+
+                <div>
+                    Opening document options...
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        /* =================================================
+           READ SAVED DATA
+        ================================================= */
+
+        const serviceName =
+            localStorage.getItem(
+                "selectedService"
+            ) ||
+            "Selected Service";
+
+
+        const ocrText =
+            localStorage.getItem(
+                "citizenReadyOCRText"
+            ) ||
+            "";
+
+
+        let missingData = {};
+
+        try {
+
+            missingData =
+                JSON.parse(
+                    localStorage.getItem(
+                        "citizenReadyMissingFields"
+                    ) ||
+                    "{}"
+                );
+
+        }
+
+        catch (
+            error
+        ) {
+
+            missingData =
+                {};
+
+        }
+
+
+        let language =
+            localStorage.getItem(
+                "citizenReadyApplicationLanguage"
+            ) ||
+            "English";
+
+
+        let mode =
+            localStorage.getItem(
+                "citizenReadyMode"
+            ) ||
+            "manual";
+
+
+        /* =================================================
+           SERVICE
+        ================================================= */
+
+        document.getElementById(
+            "serviceBadge"
+        ).textContent =
+            "📋 " +
+            serviceName;
+
+
+        /* =================================================
+           TRANSLATIONS
+        ================================================= */
+
+        const texts = {
+
+            English: {
+
+                title:
+                    "Application Form",
+
+                description:
+                    "Your document information and provided details have been used to prepare this form. Review and edit before confirming.",
+
+                personal:
+                    "👤 Personal Information",
+
+                service:
+                    "📄 Service Information",
+
+                name:
+                    "Name",
+
+                dob:
+                    "Date of Birth",
+
+                address:
+                    "Address",
+
+                mobile:
+                    "Mobile Number",
+
+                email:
+                    "Email Address",
+
+                occupation:
+                    "Occupation",
+
+                income:
+                    "Income Details",
+
+                purpose:
+                    "Purpose",
+
+                review:
+                    "Please review all information before confirming the application.",
+
+                confirm:
+                    "✅ Review & Confirm",
+
+                back:
+                    "← Back",
+
+                confirmed:
+                    "✅ Application information confirmed successfully.",
+
+                opening:
+                    "Opening document options..."
+
+            },
+
+            Telugu: {
+
+                title:
+                    "దరఖాస్తు ఫారమ్",
+
+                description:
+                    "మీ పత్రాల సమాచారం మరియు మీరు అందించిన వివరాలతో ఈ ఫారమ్ సిద్ధం చేయబడింది. నిర్ధారించే ముందు పరిశీలించి మార్చండి.",
+
+                personal:
+                    "👤 వ్యక్తిగత సమాచారం",
+
+                service:
+                    "📄 సేవ సమాచారం",
+
+                name:
+                    "పేరు",
+
+                dob:
+                    "పుట్టిన తేదీ",
+
+                address:
+                    "చిరునామా",
+
+                mobile:
+                    "మొబైల్ నంబర్",
+
+                email:
+                    "ఈమెయిల్ చిరునామా",
+
+                occupation:
+                    "వృత్తి",
+
+                income:
+                    "ఆదాయ వివరాలు",
+
+                purpose:
+                    "ప్రయోజనం",
+
+                review:
+                    "దరఖాస్తును నిర్ధారించే ముందు అన్ని వివరాలను పరిశీలించండి.",
+
+                confirm:
+                    "✅ పరిశీలించి నిర్ధారించండి",
+
+                back:
+                    "← వెనక్కి",
+
+                confirmed:
+                    "✅ దరఖాస్తు సమాచారం విజయవంతంగా నిర్ధారించబడింది.",
+
+                opening:
+                    "డాక్యుమెంట్ ఎంపికల పేజీకి వెళ్తున్నాము..."
+
+            },
+
+            Hindi: {
+
+                title:
+                    "आवेदन फॉर्म",
+
+                description:
+                    "आपके दस्तावेज़ों और आपके द्वारा दी गई जानकारी से यह फॉर्म तैयार किया गया है। पुष्टि करने से पहले समीक्षा करें।",
+
+                personal:
+                    "👤 व्यक्तिगत जानकारी",
+
+                service:
+                    "📄 सेवा जानकारी",
+
+                name:
+                    "नाम",
+
+                dob:
+                    "जन्म तिथि",
+
+                address:
+                    "पता",
+
+                mobile:
+                    "मोबाइल नंबर",
+
+                email:
+                    "ईमेल पता",
+
+                occupation:
+                    "व्यवसाय",
+
+                income:
+                    "आय विवरण",
+
+                purpose:
+                    "उद्देश्य",
+
+                review:
+                    "आवेदन की पुष्टि करने से पहले सभी जानकारी की समीक्षा करें।",
+
+                confirm:
+                    "✅ समीक्षा और पुष्टि करें",
+
+                back:
+                    "← वापस",
+
+                confirmed:
+                    "✅ आवेदन की जानकारी सफलतापूर्वक पुष्टि की गई।",
+
+                opening:
+                    "दस्तावेज़ विकल्प पेज खोला जा रहा है..."
+
+            },
+
+            Tamil: {
+
+                title:
+                    "விண்ணப்பப் படிவம்",
+
+                description:
+                    "உங்கள் ஆவணத் தகவல்கள் மற்றும் நீங்கள் வழங்கிய தகவல்களைக் கொண்டு இந்தப் படிவம் தயாரிக்கப்பட்டுள்ளது. உறுதிப்படுத்தும் முன் சரிபார்க்கவும்.",
+
+                personal:
+                    "👤 தனிப்பட்ட தகவல்",
+
+                service:
+                    "📄 சேவை தகவல்",
+
+                name:
+                    "பெயர்",
+
+                dob:
+                    "பிறந்த தேதி",
+
+                address:
+                    "முகவரி",
+
+                mobile:
+                    "மொபைல் எண்",
+
+                email:
+                    "மின்னஞ்சல் முகவரி",
+
+                occupation:
+                    "தொழில்",
+
+                income:
+                    "வருமான விவரங்கள்",
+
+                purpose:
+                    "நோக்கம்",
+
+                review:
+                    "விண்ணப்பத்தை உறுதிப்படுத்தும் முன் அனைத்து தகவல்களையும் சரிபார்க்கவும்.",
+
+                confirm:
+                    "✅ சரிபார்த்து உறுதிப்படுத்தவும்",
+
+                back:
+                    "← பின்செல்",
+
+                confirmed:
+                    "✅ விண்ணப்பத் தகவல் வெற்றிகரமாக உறுதிப்படுத்தப்பட்டது.",
+
+                opening:
+                    "ஆவண விருப்பங்கள் பக்கத்திற்கு செல்கிறோம்..."
+
+            }
+
+        };
+
+
+        function T() {
+
+            return (
+                texts[
+                    language
+                ] ||
+                texts.English
+            );
+
+        }
+
+
+        /* =================================================
+           SIMPLE OCR EXTRACTION
+        ================================================= */
+
+        const text =
+            ocrText
+                .replace(
+                    /\r/g,
+                    ""
+                )
+                .trim();
+
+
+        function extract(
+            patterns
+        ) {
+
+            for (
+                let i = 0;
+                i < patterns.length;
+                i++
+            ) {
+
+                const match =
+                    text.match(
+                        patterns[i]
+                    );
+
+
+                if (
+                    match &&
+                    match[1]
+                ) {
+
+                    return match[1]
+                        .trim();
+
+                }
+
+            }
+
+
+            return "";
+
+        }
+
+
+        const ocrName =
+            extract(
+                [
+                    /(?:full\s*)?name\s*[:\-]\s*([^\n]+)/i,
+
+                    /applicant\s*name\s*[:\-]\s*([^\n]+)/i,
+
+                    /name\s*[:\-]\s*([^\n]+)/i
+                ]
+            );
+
+
+        const ocrDob =
+            extract(
+                [
+                    /date\s*of\s*birth\s*[:\-]\s*([^\n]+)/i,
+
+                    /dob\s*[:\-]\s*([^\n]+)/i,
+
+                    /birth\s*date\s*[:\-]\s*([^\n]+)/i
+                ]
+            );
+
+
+        const ocrAddress =
+            extract(
+                [
+                    /address\s*[:\-]\s*([^\n]+)/i,
+
+                    /residential\s*address\s*[:\-]\s*([^\n]+)/i,
+
+                    /permanent\s*address\s*[:\-]\s*([^\n]+)/i
+                ]
+            );
+
+
+        const ocrMobile =
+            extract(
+                [
+                    /mobile\s*(?:number|no)?\s*[:\-]\s*([6-9][0-9]{9})/i,
+
+                    /phone\s*(?:number|no)?\s*[:\-]\s*([6-9][0-9]{9})/i
+                ]
+            );
+
+
+        const ocrEmail =
+            extract(
+                [
+                    /email\s*[:\-]\s*([^\s\n]+)/i,
+
+                    /e-mail\s*[:\-]\s*([^\s\n]+)/i
+                ]
+            );
+
+
+        /* =================================================
+           MERGED DATA
+        ================================================= */
+
+        const form = {
+
+            service:
+                serviceName,
+
+            language:
+                language,
+
+            name:
+                ocrName,
+
+            dateOfBirth:
+                ocrDob,
+
+            address:
+                ocrAddress,
+
+            mobile:
+                missingData.mobile ||
+                ocrMobile ||
+                "",
+
+            email:
+                missingData.email ||
+                ocrEmail ||
+                "",
+
+            occupation:
+                missingData.occupation ||
+                "",
+
+            income:
+                missingData.income ||
+                "",
+
+            purpose:
+                ""
+
+        };
+
+
+        /* =================================================
+           DOM HELPERS
+        ================================================= */
+
+        function setValue(
+            id,
+            value,
+            sourceId,
+            foundText,
+            missingText
+        ) {
+
+            document.getElementById(
+                id
+            ).value =
+                value ||
+                "";
+
+
+            const source =
+                document.getElementById(
+                    sourceId
+                );
+
+
+            if (
+                value
+            ) {
+
+                source.textContent =
+                    foundText;
+
+                source.classList.add(
+                    "found"
+                );
+
+                source.classList.remove(
+                    "missing"
+                );
+
+            }
+
+            else {
+
+                source.textContent =
+                    missingText;
+
+                source.classList.add(
+                    "missing"
+                );
+
+                source.classList.remove(
+                    "found"
+                );
+
+            }
+
+        }
+
+
+        /* =================================================
+           INITIAL FIELD VALUES
+        ================================================= */
+
+        setValue(
+            "nameField",
+            form.name,
+            "nameSource",
+            "✅ From OCR document",
+            "⚠️ Please enter"
+        );
+
+
+        setValue(
+            "dobField",
+            form.dateOfBirth,
+            "dobSource",
+            "✅ From OCR document",
+            "⚠️ Please enter"
+        );
+
+
+        setValue(
+            "addressField",
+            form.address,
+            "addressSource",
+            "✅ From OCR document",
+            "⚠️ Please enter"
+        );
+
+
+        setValue(
+            "mobileField",
+            form.mobile,
+            "mobileSource",
+            "✅ User/OCR information",
+            "⚠️ Please enter"
+        );
+
+
+        setValue(
+            "emailField",
+            form.email,
+            "emailSource",
+            "✅ User/OCR information",
+            "⚠️ Please enter"
+        );
+
+
+        setValue(
+            "occupationField",
+            form.occupation,
+            "occupationSource",
+            "✅ User provided",
+            "⚠️ Please enter"
+        );
+
+
+        setValue(
+            "incomeField",
+            form.income,
+            "incomeSource",
+            "✅ User/OCR information",
+            "⚠️ Please enter"
+        );
+
+
+        /* =================================================
+           SERVICE SPECIFIC
+        ================================================= */
+
+        document.getElementById(
+            "incomeContainer"
+        ).style.display =
+            "none";
+
+
+        document.getElementById(
+            "emailContainer"
+        ).style.display =
+            "none";
+
+
+        document.getElementById(
+            "occupationContainer"
+        ).style.display =
+            "none";
+
+
+        document.getElementById(
+            "purposeContainer"
+        ).style.display =
+            "none";
+
+
+        if (
+            serviceName ===
+            "Income Certificate"
+        ) {
+
+            document.getElementById(
+                "incomeContainer"
+            ).style.display =
+                "flex";
+
+        }
+
+
+        else if (
+            serviceName ===
+            "Open Bank Account"
+        ) {
+
+            document.getElementById(
+                "emailContainer"
+            ).style.display =
+                "flex";
+
+
+            document.getElementById(
+                "occupationContainer"
+            ).style.display =
+                "flex";
+
+        }
+
+
+        else if (
+            serviceName ===
+            "Birth Certificate"
+        ) {
+
+            document.getElementById(
+                "purposeContainer"
+            ).style.display =
+                "flex";
+
+        }
+
+
+        /* =================================================
+           APPLY LANGUAGE
+        ================================================= */
+
+        function applyLanguage() {
+
+            const t =
+                T();
+
+
+            document.getElementById(
+                "title"
+            ).textContent =
+                t.title;
+
+
+            document.getElementById(
+                "description"
+            ).textContent =
+                t.description;
+
+
+            document.getElementById(
+                "personalTitle"
+            ).textContent =
+                t.personal;
+
+
+            document.getElementById(
+                "serviceTitle"
+            ).textContent =
+                t.service;
+
+
+            document.getElementById(
+                "nameLabel"
+            ).textContent =
+                t.name;
+
+
+            document.getElementById(
+                "dobLabel"
+            ).textContent =
+                t.dob;
+
+
+            document.getElementById(
+                "addressLabel"
+            ).textContent =
+                t.address;
+
+
+            document.getElementById(
+                "mobileLabel"
+            ).textContent =
+                t.mobile;
+
+
+            document.getElementById(
+                "emailLabel"
+            ).textContent =
+                t.email;
+
+
+            document.getElementById(
+                "occupationLabel"
+            ).textContent =
+                t.occupation;
+
+
+            document.getElementById(
+                "incomeLabel"
+            ).textContent =
+                t.income;
+
+
+            document.getElementById(
+                "purposeLabel"
+            ).textContent =
+                t.purpose;
+
+
+            document.getElementById(
+                "reviewText"
+            ).textContent =
+                t.review;
+
+
+            document.getElementById(
+                "confirmButton"
+            ).textContent =
+                t.confirm;
+
+
+            document.getElementById(
+                "backButton"
+            ).textContent =
+                t.back;
+
+
+            document.getElementById(
+                "backToApplication"
+            ).textContent =
+                t.back;
+
+        }
+
+
+        /* =================================================
+           LANGUAGE CHANGE
+        ================================================= */
+
+        const languageSelector =
+            document.getElementById(
+                "languageSelector"
+            );
+
+
+        languageSelector.value =
+            language;
+
+
+        languageSelector.addEventListener(
+            "change",
+            function () {
+
+                language =
+                    this.value;
+
+
+                localStorage.setItem(
+                    "citizenReadyApplicationLanguage",
+                    language
+                );
+
+
+                form.language =
+                    language;
+
+
+                applyLanguage();
+
+            }
+        );
+
+
+        applyLanguage();
+
+
+        /* =================================================
+           MODE BUTTONS
+        ================================================= */
+
+        document.getElementById(
+            "voiceButton"
+        ).addEventListener(
+            "click",
+            function () {
+
+                mode =
+                    "voice";
+
+
+                localStorage.setItem(
+                    "citizenReadyMode",
+                    "voice"
+                );
+
+
+                speak(
+                    getReviewVoice()
+                );
+
+            }
+        );
+
+
+        document.getElementById(
+            "manualButton"
+        ).addEventListener(
+            "click",
+            function () {
+
+                mode =
+                    "manual";
+
+
+                localStorage.setItem(
+                    "citizenReadyMode",
+                    "manual"
+                );
+
+            }
+        );
+
+
+        function speak(
+            message
+        ) {
+
+            if (
+                !("speechSynthesis" in window)
+            ) {
+
+                return;
+
+            }
+
+
+            const codes = {
+
+                English:
+                    "en-IN",
+
+                Telugu:
+                    "te-IN",
+
+                Hindi:
+                    "hi-IN",
+
+                Tamil:
+                    "ta-IN"
+
+            };
+
+
+            speechSynthesis.cancel();
+
+
+            const speech =
+                new SpeechSynthesisUtterance(
+                    message
+                );
+
+
+            speech.lang =
+                codes[
+                    language
+                ] ||
+                "en-IN";
+
+
+            speech.rate =
+                0.9;
+
+
+            speechSynthesis.speak(
+                speech
+            );
+
+        }
+
+
+        function getReviewVoice() {
+
+            if (
+                language ===
+                "Telugu"
+            ) {
+
+                return "దయచేసి ఫారమ్‌లోని వివరాలను పరిశీలించి నిర్ధారించండి.";
+
+            }
+
+
+            if (
+                language ===
+                "Hindi"
+            ) {
+
+                return "कृपया फॉर्म की सभी जानकारी की समीक्षा करके पुष्टि करें।";
+
+            }
+
+
+            if (
+                language ===
+                "Tamil"
+            ) {
+
+                return "படிவத்தில் உள்ள அனைத்து தகவல்களையும் சரிபார்த்து உறுதிப்படுத்தவும்.";
+
+            }
+
+
+            return "Please review all the information in the form and confirm it.";
+
+        }
+
+
+        /* =================================================
+           GET CURRENT FORM VALUES
+        ================================================= */
+
+        function collectFormData() {
+
+            return {
+
+                service:
+                    serviceName,
+
+                language:
+                    language,
+
+                name:
+                    document.getElementById(
+                        "nameField"
+                    ).value.trim(),
+
+                dateOfBirth:
+                    document.getElementById(
+                        "dobField"
+                    ).value.trim(),
+
+                address:
+                    document.getElementById(
+                        "addressField"
+                    ).value.trim(),
+
+                mobile:
+                    document.getElementById(
+                        "mobileField"
+                    ).value.trim(),
+
+                email:
+                    document.getElementById(
+                        "emailField"
+                    ).value.trim(),
+
+                occupation:
+                    document.getElementById(
+                        "occupationField"
+                    ).value.trim(),
+
+                income:
+                    document.getElementById(
+                        "incomeField"
+                    ).value.trim(),
+
+                purpose:
+                    document.getElementById(
+                        "purposeField"
+                    ).value.trim(),
+
+                originalOCR:
+                    ocrText
+
+            };
+
+        }
+
+
+        /* =================================================
+           CONFIRM + CONNECT TO DOCUMENT OPTIONS
+        ================================================= */
+
+        document.getElementById(
+            "confirmButton"
+        ).addEventListener(
+            "click",
+            function () {
+
+
+                const completeData =
+                    collectFormData();
+
+
+                /*
+                 Save the final edited data.
+                */
+
+                localStorage.setItem(
+                    "citizenReadyCompleteForm",
+                    JSON.stringify(
+                        completeData
+                    )
+                );
+
+
+                /*
+                 Also keep individual
+                 values for safety.
+                */
+
+                localStorage.setItem(
+                    "citizenReadySelectedService",
+                    serviceName
+                );
+
+
+                localStorage.setItem(
+                    "citizenReadyApplicationLanguage",
+                    language
+                );
+
+
+                /* Show success */
+
+                const successBox =
+                    document.getElementById(
+                        "successBox"
+                    );
+
+
+                successBox.innerHTML =
+                    `
+                    <div>
+                        ${T().confirmed}
+                    </div>
+
+                    <br>
+
+                    <div>
+                        ${T().opening}
+                    </div>
+                    `;
+
+
+                successBox.classList.add(
+                    "show"
+                );
+
+
+                if (
+                    mode ===
+                    "voice"
+                ) {
+
+                    speak(
+                        T().confirmed
+                    );
+
+                }
+
+
+                /*
+                 IMPORTANT CONNECTION:
+                 Review & Confirm
+                 → document-options.html
+                */
+
+                setTimeout(
+                    function () {
+
+                        window.location.href =
+                            "document-options.html";
+
+                    },
+                    800
+                );
+
+            }
+        );
+
+
+        /* =================================================
+           BACK TO APPLICATION / PREVIOUS PAGE
+        ================================================= */
+
+        function goBack() {
+
+            window.location.href =
+                "application.html";
+
+        }
+
+
+        document.getElementById(
+            "backButton"
+        ).addEventListener(
+            "click",
+            goBack
+        );
+
+
+        document.getElementById(
+            "backToApplication"
+        ).addEventListener(
+            "click",
+            goBack
+        );
+
+
+        /* =================================================
+           INPUT CHANGE
+        ================================================= */
+
+        document
+            .querySelectorAll(
+                "input, textarea"
+            )
+            .forEach(
+                function (field) {
+
+                    field.addEventListener(
+                        "input",
+                        function () {
+
+                            /*
+                             Keep form values live.
+                            */
+
+                            console.log(
+                                "Form updated:",
+                                field.id
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        /* =================================================
+           STARTUP
+        ================================================= */
+
+        console.log(
+            "================================="
+        );
+
+        console.log(
+            "Citizen Ready Application Form"
+        );
+
+        console.log(
+            "Review → Save → Document Options"
+        );
+
+        console.log(
+            "================================="
+        );
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Citizen Ready</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         WELCOME PAGE
+    ====================================================== -->
+
+    <section
+        id="welcomePage"
+        class="page active"
+    >
+
+        <div class="background-circle circle-one"></div>
+        <div class="background-circle circle-two"></div>
+
+
+        <nav class="navbar">
+
+            <div class="logo">
+                🏛️
+                <span>Citizen Ready</span>
+            </div>
+
+            <div class="nav-tagline">
+                Prepare Before You Go
+            </div>
+
+        </nav>
+
+
+        <div class="welcome-content">
+
+
+            <div class="welcome-left">
+
+                <div class="small-badge">
+                    ✨ Smart Citizen Assistance
+                </div>
+
+
+                <h1>
+
+                    Welcome to
+
+                    <span>
+                        Citizen Ready
+                    </span>
+
+                </h1>
+
+
+                <h2
+                    data-i18n="welcomeSubtitle"
+                >
+                    Prepare Before You Go.
+                </h2>
+
+
+                <p
+                    data-i18n="welcomeDescription"
+                >
+                    Your smart digital assistant for government
+                    services, certificates and applications.
+                </p>
+
+
+                <p
+                    class="description"
+                    data-i18n="welcomeDescription2"
+                >
+                    Know the required documents, office timings,
+                    fees, processing time and complete process
+                    before visiting the office.
+                </p>
+
+
+                <!-- WELCOME SEARCH -->
+
+                <div class="welcome-search">
+
+                    <input
+                        type="text"
+                        id="welcomeSearchInput"
+                        data-i18n-placeholder="searchPlaceholder"
+                        placeholder="Search for a service..."
+                        autocomplete="off"
+                    >
+
+
+                    <button
+                        id="welcomeVoiceBtn"
+                        title="Voice Search"
+                    >
+                        🎤
+                    </button>
+
+
+                    <button
+                        id="welcomeSearchBtn"
+                        title="Search"
+                    >
+                        🔍
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="searchMessage"
+                    class="search-message"
+                ></div>
+
+            </div>
+
+
+            <!-- GET STARTED -->
+
+            <div class="start-card">
+
+                <div class="card-icon">
+                    🚀
+                </div>
+
+
+                <h2
+                    data-i18n="readyTitle"
+                >
+                    Ready to Get Started?
+                </h2>
+
+
+                <p
+                    data-i18n="readyDescription"
+                >
+                    Let Citizen Ready guide you step-by-step.
+                </p>
+
+
+                <button
+                    id="getStartedBtn"
+                    class="primary-btn"
+                >
+
+                    <span
+                        data-i18n="getStarted"
+                    >
+                        Get Started
+                    </span>
+
+                    <span>
+                        →
+                    </span>
+
+                </button>
+
+
+                <div
+                    class="card-help"
+                    data-i18n="voiceAvailable"
+                >
+                    🎤 Voice assistance available
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FEATURES -->
+
+        <div class="bottom-features">
+
+            <div class="feature">
+                📄
+                <span data-i18n="documents">
+                    Documents
+                </span>
+            </div>
+
+
+            <div class="feature">
+                💰
+                <span data-i18n="fees">
+                    Fees
+                </span>
+            </div>
+
+
+            <div class="feature">
+                🏢
+                <span data-i18n="officeDetails">
+                    Office Details
+                </span>
+            </div>
+
+
+            <div class="feature">
+                🎤
+                <span data-i18n="voiceAssistant">
+                    Voice Assistant
+                </span>
+            </div>
+
+        </div>
+
+
+        <div
+            class="footer-text"
+            data-i18n="footerText"
+        >
+            Smart • Simple • Accessible • Citizen Friendly
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         LANGUAGE PAGE
+    ====================================================== -->
+
+    <section
+        id="languagePage"
+        class="page"
+    >
+
+        <div class="language-container">
+
+            <div class="page-emoji">
+                🌐
+            </div>
+
+
+            <h1
+                data-i18n="selectLanguage"
+            >
+                Select Your Language
+            </h1>
+
+
+            <p
+                data-i18n="languageDescription"
+            >
+                Choose the language you are comfortable speaking.
+            </p>
+
+
+            <div class="language-buttons">
+
+                <button
+                    class="language-btn"
+                    data-language="English"
+                >
+                    🇬🇧 English
+                </button>
+
+
+                <button
+                    class="language-btn"
+                    data-language="Telugu"
+                >
+                    🇮🇳 తెలుగు
+                </button>
+
+
+                <button
+                    class="language-btn"
+                    data-language="Hindi"
+                >
+                    🇮🇳 हिन्दी
+                </button>
+
+
+                <button
+                    class="language-btn"
+                    data-language="Tamil"
+                >
+                    🇮🇳 தமிழ்
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         MODE PAGE
+    ====================================================== -->
+
+    <section
+        id="modePage"
+        class="page"
+    >
+
+        <div class="mode-container">
+
+
+            <div class="page-emoji">
+                🤝
+            </div>
+
+
+            <h1
+                data-i18n="continueQuestion"
+            >
+                How would you like to continue?
+            </h1>
+
+
+            <p
+                data-i18n="continueDescription"
+            >
+                You can use your voice or operate everything manually.
+            </p>
+
+
+            <div class="mode-cards">
+
+
+                <!-- VOICE -->
+
+                <button
+                    class="mode-card"
+                    id="voiceModeBtn"
+                >
+
+                    <div class="mode-icon">
+                        🎤
+                    </div>
+
+
+                    <h2
+                        data-i18n="voiceAssistant"
+                    >
+                        Voice Assistant
+                    </h2>
+
+
+                    <p
+                        data-i18n="voiceDescription"
+                    >
+                        Speak naturally and let Citizen Ready
+                        guide you step-by-step.
+                    </p>
+
+
+                    <span
+                        class="mode-select"
+                        data-i18n="continueVoice"
+                    >
+                        Continue with Voice →
+                    </span>
+
+                </button>
+
+
+
+                <!-- MANUAL -->
+
+                <button
+                    class="mode-card"
+                    id="manualModeBtn"
+                >
+
+                    <div class="mode-icon">
+                        🖱️
+                    </div>
+
+
+                    <h2
+                        data-i18n="manualMode"
+                    >
+                        Manual Mode
+                    </h2>
+
+
+                    <p
+                        data-i18n="manualDescription"
+                    >
+                        Use buttons, menus and forms to
+                        complete everything yourself.
+                    </p>
+
+
+                    <span
+                        class="mode-select"
+                        data-i18n="continueManual"
+                    >
+                        Continue Manually →
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <div
+                class="mode-note"
+                data-i18n="switchNote"
+            >
+                🔄 You can switch between Voice and Manual anytime.
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SECTORS PAGE
+    ====================================================== -->
+
+    <section
+        id="sectorsPage"
+        class="page"
+    >
+
+        <div class="sectors-container">
+
+
+            <!-- TOP CONTROLS -->
+
+            <div class="top-controls">
+
+                <button
+                    id="sectorVoiceGuideBtn"
+                    class="small-control-btn"
+                >
+                    🔊 <span data-i18n="voiceGuide">Voice Guide</span>
+                </button>
+
+
+                <button
+                    id="sectorManualBtn"
+                    class="small-control-btn"
+                >
+                    🖱️ <span data-i18n="manualAccess">Manual</span>
+                </button>
+
+
+                <select
+                    id="languageSwitcher"
+                    class="language-switcher"
+                >
+
+                    <option value="English">
+                        🇬🇧 English
+                    </option>
+
+                    <option value="Telugu">
+                        🇮🇳 తెలుగు
+                    </option>
+
+                    <option value="Hindi">
+                        🇮🇳 हिन्दी
+                    </option>
+
+                    <option value="Tamil">
+                        🇮🇳 தமிழ்
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="page-emoji">
+                🏢
+            </div>
+
+
+            <h1
+                data-i18n="chooseSector"
+            >
+                Choose a Sector
+            </h1>
+
+
+            <p
+                data-i18n="sectorDescription"
+            >
+                Select the sector related to the service you need.
+            </p>
+
+
+            <div class="sector-cards">
+
+
+                <button
+                    class="sector-card"
+                    data-sector="Government & Certificates"
+                >
+
+                    <div class="sector-icon">
+                        📜
+                    </div>
+
+
+                    <h2
+                        data-i18n="governmentCertificates"
+                    >
+                        Government & Certificates
+                    </h2>
+
+
+                    <p
+                        data-i18n="governmentCertificatesDesc"
+                    >
+                        Income and other government
+                        certificate services.
+                    </p>
+
+
+                    <span
+                        data-i18n="exploreServices"
+                    >
+                        Explore Services →
+                    </span>
+
+                </button>
+
+
+
+                <button
+                    class="sector-card"
+                    data-sector="Transport & RTO"
+                >
+
+                    <div class="sector-icon">
+                        🚗
+                    </div>
+
+
+                    <h2
+                        data-i18n="transportRto"
+                    >
+                        Transport & RTO
+                    </h2>
+
+
+                    <p
+                        data-i18n="transportDesc"
+                    >
+                        Driving license and transport-related
+                        services.
+                    </p>
+
+
+                    <span
+                        data-i18n="exploreServices"
+                    >
+                        Explore Services →
+                    </span>
+
+                </button>
+
+
+
+                <button
+                    class="sector-card"
+                    data-sector="Banking & Finance"
+                >
+
+                    <div class="sector-icon">
+                        🏦
+                    </div>
+
+
+                    <h2
+                        data-i18n="bankingFinance"
+                    >
+                        Banking & Finance
+                    </h2>
+
+
+                    <p
+                        data-i18n="bankingDesc"
+                    >
+                        Bank account and financial services.
+                    </p>
+
+
+                    <span
+                        data-i18n="exploreServices"
+                    >
+                        Explore Services →
+                    </span>
+
+                </button>
+
+
+
+                <button
+                    class="sector-card"
+                    data-sector="Birth & Family"
+                >
+
+                    <div class="sector-icon">
+                        👨‍👩‍👧
+                    </div>
+
+
+                    <h2
+                        data-i18n="birthFamily"
+                    >
+                        Birth & Family
+                    </h2>
+
+
+                    <p
+                        data-i18n="birthFamilyDesc"
+                    >
+                        Birth certificate and family-related
+                        services.
+                    </p>
+
+
+                    <span
+                        data-i18n="exploreServices"
+                    >
+                        Explore Services →
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <button
+                id="backToModeFromSectors"
+                class="secondary-btn"
+            >
+                ←
+                <span data-i18n="back">
+                    Back
+                </span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SERVICES PAGE
+    ====================================================== -->
+
+    <section
+        id="servicesPage"
+        class="page"
+    >
+
+        <div class="services-container">
+
+
+            <div class="top-controls">
+
+                <button
+                    id="servicesVoiceGuideBtn"
+                    class="small-control-btn"
+                >
+                    🔊
+                    <span data-i18n="voiceGuide">
+                        Voice Guide
+                    </span>
+                </button>
+
+
+                <button
+                    id="servicesManualBtn"
+                    class="small-control-btn"
+                >
+                    🖱️
+                    <span data-i18n="manualAccess">
+                        Manual
+                    </span>
+                </button>
+
+
+                <select
+                    id="servicesLanguageSwitcher"
+                    class="language-switcher"
+                >
+
+                    <option value="English">
+                        🇬🇧 English
+                    </option>
+
+                    <option value="Telugu">
+                        🇮🇳 తెలుగు
+                    </option>
+
+                    <option value="Hindi">
+                        🇮🇳 हिन्दी
+                    </option>
+
+                    <option value="Tamil">
+                        🇮🇳 தமிழ்
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="services-header">
+
+                <div>
+
+                    <div class="small-badge">
+                        📋
+                        <span data-i18n="citizenServices">
+                            Citizen Services
+                        </span>
+                    </div>
+
+
+                    <h1 id="sectorTitle">
+                        Available Services
+                    </h1>
+
+
+                    <p id="sectorDescription">
+                        Select a service to continue.
+                    </p>
+
+                </div>
+
+
+                <button
+                    id="backToSectorsBtn"
+                    class="secondary-btn"
+                >
+                    ←
+                    <span data-i18n="sectors">
+                        Sectors
+                    </span>
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="service-search">
+
+                <input
+                    type="text"
+                    id="serviceSearchInput"
+                    data-i18n-placeholder="serviceSearchPlaceholder"
+                    placeholder="Search services..."
+                    autocomplete="off"
+                >
+
+
+                <button
+                    id="serviceVoiceBtn"
+                    title="Voice Search"
+                >
+                    🎤
+                </button>
+
+            </div>
+
+
+            <div
+                id="serviceLoading"
+                class="service-loading"
+            >
+                Loading services...
+            </div>
+
+
+            <div
+                id="servicesGrid"
+                class="services-grid"
+            ></div>
+
+
+            <div
+                id="noServices"
+                class="no-services"
+            >
+                No services found.
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SCRIPT
+    ====================================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

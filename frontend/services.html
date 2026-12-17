@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Citizen Ready - Services</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>Citizen Ready</h1>
+
+        <p>Choose the service you need</p>
+
+    </header>
+
+
+    <!-- SERVICES -->
+
+    <section class="service-section">
+
+        <h2>🏛️ Government Services</h2>
+
+        <p style="text-align:center;">
+            Select an office to view available services.
+        </p>
+
+
+        <!-- OFFICE -->
+
+        <select id="office">
+
+            <option value="">
+                Select Office
+            </option>
+
+            <option value="MeeSeva">
+                MeeSeva
+            </option>
+
+            <option value="RTO">
+                RTO
+            </option>
+
+            <option value="Municipality">
+                Municipality
+            </option>
+
+            <option value="Bank">
+                Bank
+            </option>
+
+        </select>
+
+
+        <!-- SERVICE -->
+
+        <select id="service">
+
+            <option value="">
+                Select Service
+            </option>
+
+        </select>
+
+
+        <!-- SERVICE RESULT -->
+
+        <div id="details"></div>
+
+
+        <!-- VOICE OPTION -->
+
+        <div class="voice-assistant">
+
+            <h2>🎤 Voice Assistant</h2>
+
+            <p>
+                You can also speak instead of selecting manually.
+            </p>
+
+            <button id="voiceButton">
+                🎤 Start Speaking
+            </button>
+
+            <p id="voiceStatus">
+                Click the button and speak.
+            </p>
+
+            <div id="voiceResult"></div>
+
+        </div>
+
+
+        <!-- NEXT BUTTON -->
+
+        <div style="text-align:center; margin-top:30px;">
+
+            <button id="nextButton" disabled>
+                Next →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            2026 Citizen Ready | Helping Every Citizen
+        </p>
+
+    </footer>
+
+
+    <script src="services.js"></script>
+
+</body>
+
+</html>

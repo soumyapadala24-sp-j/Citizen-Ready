@@ -1,0 +1,3847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Citizen Ready - Application</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            color: #172033;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef4ff,
+                    #f8fbff
+                );
+        }
+
+        .page {
+            min-height: 100vh;
+
+            padding: 35px 5%;
+        }
+
+        .container {
+            max-width: 1100px;
+
+            margin: auto;
+        }
+
+        .topbar {
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+
+            flex-wrap: wrap;
+        }
+
+        .top-group {
+            display: flex;
+
+            gap: 8px;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+        }
+
+        button,
+        select,
+        input,
+        textarea {
+            font-family: inherit;
+        }
+
+        .top-btn,
+        .top-select {
+            border: 1px solid #dbe3f0;
+
+            background: white;
+
+            color: #2563eb;
+
+            padding: 11px 15px;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .card {
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 20px 60px rgba(0,0,0,.10);
+        }
+
+        .service-badge {
+            display: inline-block;
+
+            padding: 10px 16px;
+
+            border-radius: 12px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            font-weight: bold;
+
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 30px;
+        }
+
+        .progress span {
+            padding: 9px 14px;
+
+            border-radius: 20px;
+
+            background: #f1f5f9;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+        .progress .active {
+            background: #dbeafe;
+
+            color: #2563eb;
+        }
+
+        .progress .done {
+            background: #dcfce7;
+
+            color: #15803d;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        h1 {
+            font-size: 36px;
+
+            margin:
+                0 0 12px;
+        }
+
+        .description {
+            color: #64748b;
+
+            font-size: 17px;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+        }
+
+        .voice-message {
+            background: #f8fafc;
+
+            padding: 15px;
+
+            border-radius: 14px;
+
+            color: #64748b;
+
+            text-align: center;
+
+            margin-bottom: 20px;
+        }
+
+        /* LANGUAGE */
+
+        .language-grid {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 18px;
+        }
+
+        .language-btn {
+            border: 2px solid #e5e7eb;
+
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 18px;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .language-btn.selected,
+        .language-btn:hover {
+            border-color: #2563eb;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+        }
+
+        .primary {
+            width: 100%;
+
+            border: none;
+
+            background: #2563eb;
+
+            color: white;
+
+            padding: 15px;
+
+            border-radius: 13px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 18px;
+        }
+
+        .primary:disabled {
+            background: #cbd5e1;
+
+            cursor: not-allowed;
+        }
+
+        .voice-btn {
+            width: 100%;
+
+            border: none;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            padding: 15px;
+
+            border-radius: 13px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 15px;
+        }
+
+        /* DOCUMENTS */
+
+        .documents {
+            display: grid;
+
+            gap: 18px;
+        }
+
+        .document {
+            border: 1px solid #e5e7eb;
+
+            padding: 22px;
+
+            border-radius: 20px;
+
+            background: white;
+        }
+
+        .document.ready {
+            border-color: #10b981;
+
+            background: #f0fdf4;
+        }
+
+        .document-head {
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 15px;
+
+            gap: 10px;
+        }
+
+        .document-name {
+            font-size: 18px;
+
+            font-weight: bold;
+        }
+
+        .status {
+            font-size: 12px;
+
+            font-weight: bold;
+
+            padding: 7px 10px;
+
+            border-radius: 20px;
+
+            background: #f1f5f9;
+
+            color: #64748b;
+        }
+
+        .status.ready {
+            background: #dcfce7;
+
+            color: #15803d;
+        }
+
+        .doc-buttons {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 12px;
+        }
+
+        .scan,
+        .upload {
+            border: none;
+
+            padding: 13px;
+
+            border-radius: 12px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .scan {
+            background: #2563eb;
+
+            color: white;
+        }
+
+        .upload {
+            background: #eff6ff;
+
+            color: #2563eb;
+        }
+
+        .preview {
+            display: none;
+
+            margin-top: 15px;
+        }
+
+        .preview.show {
+            display: block;
+        }
+
+        .preview img {
+            width: 100%;
+
+            max-height: 280px;
+
+            object-fit: contain;
+
+            border-radius: 14px;
+
+            border: 1px solid #e5e7eb;
+        }
+
+        .confirm-doc {
+            width: 100%;
+
+            border: none;
+
+            background: #16a34a;
+
+            color: white;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 10px;
+        }
+
+        .remove-doc {
+            width: 100%;
+
+            border: none;
+
+            background: #fee2e2;
+
+            color: #b91c1c;
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin-top: 10px;
+        }
+
+        .all-ready {
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            background: #ecfdf5;
+
+            color: #047857;
+
+            border-radius: 14px;
+
+            text-align: center;
+
+            font-weight: bold;
+        }
+
+        .all-ready.show {
+            display: block;
+        }
+
+        /* OCR */
+
+        .processing {
+            padding: 20px;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            border-radius: 14px;
+
+            text-align: center;
+
+            font-weight: bold;
+        }
+
+        .ocr-box {
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 22px;
+
+            border-radius: 18px;
+
+            background: white;
+
+            border: 1px solid #e5e7eb;
+        }
+
+        .ocr-box.show {
+            display: block;
+        }
+
+        .ocr-text {
+            background: #f8fafc;
+
+            padding: 18px;
+
+            border-radius: 14px;
+
+            white-space: pre-wrap;
+
+            line-height: 1.7;
+
+            max-height: 400px;
+
+            overflow-y: auto;
+        }
+
+        .ocr-buttons {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 12px;
+
+            margin-top: 18px;
+        }
+
+        .confirm-ocr,
+        .edit-ocr {
+            border: none;
+
+            padding: 13px;
+
+            border-radius: 11px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .confirm-ocr {
+            background: #16a34a;
+
+            color: white;
+        }
+
+        .edit-ocr {
+            background: #eff6ff;
+
+            color: #2563eb;
+        }
+
+        /* MISSING */
+
+        .missing {
+            display: none;
+
+            margin-top: 20px;
+
+            padding: 22px;
+
+            background: #fff7ed;
+
+            border: 1px solid #fed7aa;
+
+            border-radius: 18px;
+        }
+
+        .missing.show {
+            display: block;
+        }
+
+        .missing-fields {
+            display: grid;
+
+            gap: 15px;
+
+            margin-top: 20px;
+        }
+
+        .missing-field {
+            background: white;
+
+            border: 1px solid #e5e7eb;
+
+            border-radius: 15px;
+
+            padding: 18px;
+        }
+
+        .missing-field label {
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 8px;
+        }
+
+        .input-row {
+            display: flex;
+
+            gap: 10px;
+        }
+
+        .missing-input {
+            flex: 1;
+
+            padding: 13px;
+
+            border: 1px solid #dbe3f0;
+
+            border-radius: 10px;
+
+            outline: none;
+        }
+
+        .field-voice {
+            width: 48px;
+
+            height: 48px;
+
+            border: none;
+
+            background: #eff6ff;
+
+            color: #2563eb;
+
+            border-radius: 10px;
+
+            font-size: 19px;
+
+            cursor: pointer;
+        }
+
+        .field-status {
+            font-size: 12px;
+
+            margin-top: 7px;
+
+            color: #64748b;
+        }
+
+        /* CAMERA */
+
+        .camera {
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                rgba(15,23,42,.85);
+
+            z-index: 9999;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+        .camera.show {
+            display: flex;
+        }
+
+        .camera-card {
+            width: 100%;
+
+            max-width: 700px;
+
+            background: white;
+
+            border-radius: 24px;
+
+            padding: 20px;
+        }
+
+        #video,
+        #canvas {
+            width: 100%;
+
+            border-radius: 14px;
+
+            background: black;
+
+            max-height: 55vh;
+        }
+
+        #canvas {
+            display: none;
+        }
+
+        .camera-buttons {
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr 1fr;
+
+            gap: 10px;
+
+            margin-top: 12px;
+        }
+
+        .camera-buttons button {
+            border: none;
+
+            padding: 13px;
+
+            border-radius: 10px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .capture {
+            background: #2563eb;
+
+            color: white;
+        }
+
+        .use-photo {
+            display: none;
+
+            background: #dcfce7;
+
+            color: #15803d;
+        }
+
+        .close-camera {
+            background: #fee2e2;
+
+            color: #b91c1c;
+        }
+
+        @media(max-width:700px) {
+
+            .card {
+                padding: 25px 18px;
+            }
+
+            .language-grid,
+            .doc-buttons,
+            .ocr-buttons,
+            .camera-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .input-row {
+                flex-direction: row;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+    <div class="container">
+
+
+        <!-- TOP -->
+
+        <div class="topbar">
+
+            <button
+                id="backButton"
+                class="top-btn"
+                type="button"
+            >
+                ← Back
+            </button>
+
+
+            <div class="top-group">
+
+                <button
+                    id="voiceModeButton"
+                    class="top-btn"
+                    type="button"
+                >
+                    🎤 Voice
+                </button>
+
+
+                <button
+                    id="manualModeButton"
+                    class="top-btn"
+                    type="button"
+                >
+                    🖱️ Manual
+                </button>
+
+
+                <select
+                    id="languageSelector"
+                    class="top-select"
+                >
+
+                    <option value="English">
+                        🇬🇧 English
+                    </option>
+
+                    <option value="Telugu">
+                        🇮🇳 తెలుగు
+                    </option>
+
+                    <option value="Hindi">
+                        🇮🇳 हिन्दी
+                    </option>
+
+                    <option value="Tamil">
+                        🇮🇳 தமிழ்
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+
+            <div
+                id="serviceBadge"
+                class="service-badge"
+            >
+                📋 Selected Service
+            </div>
+
+
+            <div class="progress">
+
+                <span
+                    id="progress1"
+                    class="active"
+                >
+                    1. Language
+                </span>
+
+                <span id="progress2">
+                    2. Documents
+                </span>
+
+                <span id="progress3">
+                    3. Verification
+                </span>
+
+            </div>
+
+
+            <!-- LANGUAGE -->
+
+            <div
+                id="languageStep"
+                class="step active"
+            >
+
+                <h1>
+                    Start Application
+                </h1>
+
+                <p
+                    id="languageDescription"
+                    class="description"
+                >
+                    Choose the language in which
+                    you want to complete the application.
+                </p>
+
+
+                <div
+                    id="languageMessage"
+                    class="voice-message"
+                >
+                    Select a language to continue.
+                </div>
+
+
+                <div class="language-grid">
+
+                    <button
+                        class="language-btn"
+                        data-language="English"
+                        type="button"
+                    >
+                        🇬🇧 English
+                    </button>
+
+                    <button
+                        class="language-btn"
+                        data-language="Telugu"
+                        type="button"
+                    >
+                        🇮🇳 తెలుగు
+                    </button>
+
+                    <button
+                        class="language-btn"
+                        data-language="Hindi"
+                        type="button"
+                    >
+                        🇮🇳 हिन्दी
+                    </button>
+
+                    <button
+                        class="language-btn"
+                        data-language="Tamil"
+                        type="button"
+                    >
+                        🇮🇳 தமிழ்
+                    </button>
+
+                </div>
+
+
+                <button
+                    id="voiceLanguageButton"
+                    class="voice-btn"
+                    type="button"
+                >
+                    🎤 Speak Language
+                </button>
+
+
+                <button
+                    id="continueLanguageButton"
+                    class="primary"
+                    type="button"
+                    disabled
+                >
+                    Continue →
+                </button>
+
+            </div>
+
+
+            <!-- DOCUMENTS -->
+
+            <div
+                id="documentsStep"
+                class="step"
+            >
+
+                <h1>
+                    Required Documents
+                </h1>
+
+                <p class="description">
+                    Scan or upload the required documents.
+                </p>
+
+
+                <div
+                    id="documentsMessage"
+                    class="voice-message"
+                >
+                    📷 Show the document to the camera,
+                    or use Upload.
+                </div>
+
+
+                <div
+                    id="documents"
+                    class="documents"
+                ></div>
+
+
+                <div
+                    id="allReady"
+                    class="all-ready"
+                >
+                    ✅ All required documents are ready.
+                </div>
+
+
+                <button
+                    id="continueDocumentsButton"
+                    class="primary"
+                    type="button"
+                    style="display:none;"
+                >
+                    Continue to Verification →
+                </button>
+
+            </div>
+
+
+            <!-- VERIFICATION -->
+
+            <div
+                id="verificationStep"
+                class="step"
+            >
+
+                <h1>
+                    Document Verification
+                </h1>
+
+                <p class="description">
+                    Information extracted from your documents.
+                </p>
+
+
+                <div
+                    id="processing"
+                    class="processing"
+                >
+                    🔄 Reading document information...
+                </div>
+
+
+                <div
+                    id="ocrBox"
+                    class="ocr-box"
+                >
+
+                    <h2>
+                        🔍 Information Found
+                    </h2>
+
+
+                    <div
+                        id="ocrText"
+                        class="ocr-text"
+                    ></div>
+
+
+                    <div class="ocr-buttons">
+
+                        <button
+                            id="confirmOCR"
+                            class="confirm-ocr"
+                            type="button"
+                        >
+                            ✅ Confirm Information
+                        </button>
+
+
+                        <button
+                            id="editOCR"
+                            class="edit-ocr"
+                            type="button"
+                        >
+                            ✏️ Edit Information
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MISSING -->
+
+                <div
+                    id="missingCard"
+                    class="missing"
+                >
+
+                    <h2>
+                        ❓ Missing Information
+                    </h2>
+
+
+                    <p>
+                        Please provide the remaining
+                        information.
+                    </p>
+
+
+                    <ul id="missingList"></ul>
+
+
+                    <div
+                        id="missingFields"
+                        class="missing-fields"
+                    ></div>
+
+
+                    <button
+                        id="confirmMissingButton"
+                        class="primary"
+                        type="button"
+                        disabled
+                    >
+                        ✅ Confirm Details
+                    </button>
+
+
+                    <button
+                        id="continueFormButton"
+                        class="primary"
+                        type="button"
+                        style="display:none;"
+                    >
+                        Continue to Application Form →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CAMERA -->
+
+<div
+    id="camera"
+    class="camera"
+>
+
+    <div class="camera-card">
+
+        <h2 id="cameraTitle">
+            Scan Document
+        </h2>
+
+
+        <video
+            id="video"
+            autoplay
+            playsinline
+        ></video>
+
+
+        <canvas
+            id="canvas"
+        ></canvas>
+
+
+        <div class="camera-buttons">
+
+            <button
+                id="capture"
+                class="capture"
+                type="button"
+            >
+                📷 Capture
+            </button>
+
+
+            <button
+                id="usePhoto"
+                class="use-photo"
+                type="button"
+            >
+                ✅ Use Photo
+            </button>
+
+
+            <button
+                id="closeCamera"
+                class="close-camera"
+                type="button"
+            >
+                ✕ Close
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        /* =================================================
+           STATE
+        ================================================= */
+
+        const serviceName =
+            localStorage.getItem(
+                "selectedService"
+            ) ||
+            localStorage.getItem(
+                "citizenReadySelectedService"
+            ) ||
+            "Selected Service";
+
+
+        let language =
+            localStorage.getItem(
+                "citizenReadyApplicationLanguage"
+            ) ||
+            localStorage.getItem(
+                "citizenReadyLanguage"
+            ) ||
+            "English";
+
+
+        let mode =
+            localStorage.getItem(
+                "citizenReadyMode"
+            ) ||
+            "manual";
+
+
+        let documents =
+            [];
+
+
+        let cameraStream =
+            null;
+
+
+        let cameraIndex =
+            -1;
+
+
+        let capturedImage =
+            null;
+
+
+        let ocrText =
+            "";
+
+
+        let missingData =
+            {};
+
+
+        /* =================================================
+           SERVICE
+        ================================================= */
+
+        document.getElementById(
+            "serviceBadge"
+        ).textContent =
+            "📋 " +
+            serviceName;
+
+
+        /* =================================================
+           REQUIRED DOCUMENTS
+        ================================================= */
+
+        function getRequiredDocuments() {
+
+            const name =
+                serviceName.toLowerCase();
+
+
+            if (
+                name.includes("income")
+            ) {
+
+                return [
+
+                    "Aadhaar Card",
+
+                    "Ration Card",
+
+                    "Income Proof"
+
+                ];
+
+            }
+
+
+            if (
+                name.includes("driving") ||
+                name.includes("license")
+            ) {
+
+                return [
+
+                    "Aadhaar Card",
+
+                    "Learner License",
+
+                    "Passport Photo"
+
+                ];
+
+            }
+
+
+            if (
+                name.includes("bank") ||
+                name.includes("account")
+            ) {
+
+                return [
+
+                    "Aadhaar Card",
+
+                    "PAN Card",
+
+                    "Passport Photo"
+
+                ];
+
+            }
+
+
+            if (
+                name.includes("birth")
+            ) {
+
+                return [
+
+                    "Hospital Certificate",
+
+                    "Parents' Aadhaar",
+
+                    "Application Form"
+
+                ];
+
+            }
+
+
+            return [
+
+                "Aadhaar Card",
+
+                "Supporting Document"
+
+            ];
+
+        }
+
+
+        documents =
+            getRequiredDocuments()
+                .map(
+                    function (
+                        name
+                    ) {
+
+                        return {
+
+                            name:
+                                name,
+
+                            file:
+                                null,
+
+                            dataUrl:
+                                null,
+
+                            fileName:
+                                "",
+
+                            confirmed:
+                                false
+
+                        };
+
+                    }
+                );
+
+
+        /* =================================================
+           TRANSLATIONS
+        ================================================= */
+
+        const tr = {
+
+            English: {
+
+                language:
+                    "Choose the language in which you want to complete the application.",
+
+                documents:
+                    "Scan or upload the required documents.",
+
+                confirm:
+                    "✅ Confirm Details",
+
+                continue:
+                    "Continue to Application Form →"
+
+            },
+
+            Telugu: {
+
+                language:
+                    "దరఖాస్తును ఏ భాషలో పూర్తి చేయాలనుకుంటున్నారో ఎంచుకోండి.",
+
+                documents:
+                    "అవసరమైన పత్రాలను స్కాన్ చేయండి లేదా అప్‌లోడ్ చేయండి.",
+
+                confirm:
+                    "✅ వివరాలను నిర్ధారించండి",
+
+                continue:
+                    "దరఖాస్తు ఫారమ్‌కు కొనసాగండి →"
+
+            },
+
+            Hindi: {
+
+                language:
+                    "वह भाषा चुनें जिसमें आप आवेदन पूरा करना चाहते हैं।",
+
+                documents:
+                    "आवश्यक दस्तावेज़ स्कैन या अपलोड करें।",
+
+                confirm:
+                    "✅ विवरण की पुष्टि करें",
+
+                continue:
+                    "आवेदन फॉर्म पर जाएँ →"
+
+            },
+
+            Tamil: {
+
+                language:
+                    "விண்ணப்பத்தை எந்த மொழியில் முடிக்க விரும்புகிறீர்கள் என்பதைத் தேர்ந்தெடுக்கவும்.",
+
+                documents:
+                    "தேவையான ஆவணங்களை ஸ்கேன் செய்யவும் அல்லது பதிவேற்றவும்.",
+
+                confirm:
+                    "✅ விவரங்களை உறுதிப்படுத்தவும்",
+
+                continue:
+                    "விண்ணப்பப் படிவத்திற்கு தொடரவும் →"
+
+            }
+
+        };
+
+
+        function T() {
+
+            return (
+                tr[language] ||
+                tr.English
+            );
+
+        }
+
+
+        /* =================================================
+           LANGUAGE
+        ================================================= */
+
+        function setLanguage(
+            value
+        ) {
+
+            language =
+                value;
+
+
+            localStorage.setItem(
+                "citizenReadyApplicationLanguage",
+                language
+            );
+
+
+            document
+                .querySelectorAll(
+                    ".language-btn"
+                )
+                .forEach(
+                    function (
+                        button
+                    ) {
+
+                        button.classList.remove(
+                            "selected"
+                        );
+
+
+                        if (
+                            button.getAttribute(
+                                "data-language"
+                            ) ===
+                            language
+                        ) {
+
+                            button.classList.add(
+                                "selected"
+                            );
+
+                        }
+
+                    }
+                );
+
+
+            document.getElementById(
+                "languageDescription"
+            ).textContent =
+                T().language;
+
+
+            document.getElementById(
+                "documentsMessage"
+            ).textContent =
+                T().documents;
+
+
+            document.getElementById(
+                "confirmMissingButton"
+            ).textContent =
+                T().confirm;
+
+
+            document.getElementById(
+                "continueFormButton"
+            ).textContent =
+                T().continue;
+
+
+            document.getElementById(
+                "continueLanguageButton"
+            ).disabled =
+                false;
+
+        }
+
+
+        document
+            .querySelectorAll(
+                ".language-btn"
+            )
+            .forEach(
+                function (
+                    button
+                ) {
+
+                    button.addEventListener(
+                        "click",
+                        function () {
+
+                            setLanguage(
+                                button.getAttribute(
+                                    "data-language"
+                                )
+                            );
+
+                        }
+                    );
+
+                }
+            );
+
+
+        document.getElementById(
+            "languageSelector"
+        ).value =
+            language;
+
+
+        /* =================================================
+           LANGUAGE SELECTOR
+        ================================================= */
+
+        document.getElementById(
+            "languageSelector"
+        ).addEventListener(
+            "change",
+            function () {
+
+                setLanguage(
+                    this.value
+                );
+
+            }
+        );
+
+
+        setLanguage(
+            language
+        );
+
+
+        /* =================================================
+           LANGUAGE -> DOCUMENTS
+        ================================================= */
+
+        document.getElementById(
+            "continueLanguageButton"
+        ).addEventListener(
+            "click",
+            function () {
+
+                document.getElementById(
+                    "languageStep"
+                ).classList.remove(
+                    "active"
+                );
+
+
+                document.getElementById(
+                    "documentsStep"
+                ).classList.add(
+                    "active"
+                );
+
+
+                document.getElementById(
+                    "progress1"
+                ).classList.remove(
+                    "active"
+                );
+
+
+                document.getElementById(
+                    "progress1"
+                ).classList.add(
+                    "done"
+                );
+
+
+                document.getElementById(
+                    "progress2"
+                ).classList.add(
+                    "active"
+                );
+
+
+                renderDocuments();
+
+            }
+        );
+
+
+        /* =================================================
+           DOCUMENT RENDER
+        ================================================= */
+
+        function renderDocuments() {
+
+            const container =
+                document.getElementById(
+                    "documents"
+                );
+
+
+            container.innerHTML =
+                "";
+
+
+            documents.forEach(
+                function (
+                    item,
+                    index
+                ) {
+
+                    const div =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    div.className =
+                        "document";
+
+
+                    if (
+                        item.confirmed
+                    ) {
+
+                        div.classList.add(
+                            "ready"
+                        );
+
+                    }
+
+
+                    div.innerHTML =
+
+                        '<div class="document-head">' +
+
+                            '<div class="document-name">' +
+
+                                '📄 ' +
+
+                                item.name +
+
+                            '</div>' +
+
+                            '<div class="status ' +
+
+                                (
+                                    item.confirmed
+                                        ? "ready"
+                                        : ""
+                                ) +
+
+                            '">' +
+
+                                (
+                                    item.confirmed
+                                        ? "✅ Ready"
+                                        : "⏳ Pending"
+                                ) +
+
+                            '</div>' +
+
+                        '</div>' +
+
+
+                        '<div class="doc-buttons">' +
+
+                            '<button class="scan" data-index="' +
+
+                                index +
+
+                            '" type="button">' +
+
+                                '📷 Scan Document' +
+
+                            '</button>' +
+
+                            '<button class="upload" data-index="' +
+
+                                index +
+
+                            '" type="button">' +
+
+                                '📁 Upload Document' +
+
+                            '</button>' +
+
+                        '</div>' +
+
+
+                        '<input ' +
+
+                            'type="file" ' +
+
+                            'accept="image/*" ' +
+
+                            'class="hidden-file" ' +
+
+                            'data-index="' +
+
+                            index +
+
+                            '" ' +
+
+                            'style="display:none;">' +
+
+
+                        '<div class="preview ' +
+
+                            (
+                                item.dataUrl
+                                    ? "show"
+                                    : ""
+                            ) +
+
+                        '">' +
+
+                            (
+                                item.dataUrl
+
+                                    ?
+
+                                    '<img src="' +
+
+                                    item.dataUrl +
+
+                                    '" alt="Document Preview">'
+
+                                    :
+
+                                    ""
+                            ) +
+
+                        '</div>' +
+
+
+                        (
+                            item.dataUrl &&
+                            !item.confirmed
+
+                                ?
+
+                                '<button class="confirm-doc" ' +
+                                'data-index="' +
+                                index +
+                                '" type="button">' +
+                                '✅ Confirm Document' +
+                                '</button>' +
+
+                                '<button class="remove-doc" ' +
+                                'data-index="' +
+                                index +
+                                '" type="button">' +
+                                '🔄 Choose Again' +
+                                '</button>'
+
+                                :
+
+                                ""
+                        );
+
+
+                    container.appendChild(
+                        div
+                    );
+
+                }
+            );
+
+
+            attachDocumentEvents();
+
+            checkDocuments();
+
+        }
+
+
+        /* =================================================
+           DOCUMENT EVENTS
+        ================================================= */
+
+        function attachDocumentEvents() {
+
+            document
+                .querySelectorAll(
+                    ".scan"
+                )
+                .forEach(
+                    function (
+                        button
+                    ) {
+
+                        button.addEventListener(
+                            "click",
+                            function () {
+
+                                openCamera(
+                                    Number(
+                                        button.getAttribute(
+                                            "data-index"
+                                        )
+                                    )
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+
+            document
+                .querySelectorAll(
+                    ".upload"
+                )
+                .forEach(
+                    function (
+                        button
+                    ) {
+
+                        button.addEventListener(
+                            "click",
+                            function () {
+
+                                const index =
+                                    Number(
+                                        button.getAttribute(
+                                            "data-index"
+                                        )
+                                    );
+
+
+                                document
+                                    .querySelector(
+                                        '.hidden-file[data-index="' +
+                                        index +
+                                        '"]'
+                                    )
+                                    .click();
+
+                            }
+                        );
+
+                    }
+                );
+
+
+            document
+                .querySelectorAll(
+                    ".hidden-file"
+                )
+                .forEach(
+                    function (
+                        input
+                    ) {
+
+                        input.addEventListener(
+                            "change",
+                            function () {
+
+                                const file =
+                                    input.files &&
+                                    input.files[0];
+
+
+                                if (
+                                    !file
+                                ) {
+
+                                    return;
+
+                                }
+
+
+                                const index =
+                                    Number(
+                                        input.getAttribute(
+                                            "data-index"
+                                        )
+                                    );
+
+
+                                if (
+                                    !file.type.startsWith(
+                                        "image/"
+                                    )
+                                ) {
+
+                                    alert(
+                                        "Please upload JPG, JPEG or PNG image."
+                                    );
+
+                                    return;
+
+                                }
+
+
+                                const reader =
+                                    new FileReader();
+
+
+                                reader.onload =
+                                    function (
+                                        event
+                                    ) {
+
+                                        documents[
+                                            index
+                                        ].file =
+                                            file;
+
+
+                                        documents[
+                                            index
+                                        ].dataUrl =
+                                            event.target.result;
+
+
+                                        documents[
+                                            index
+                                        ].fileName =
+                                            file.name;
+
+
+                                        documents[
+                                            index
+                                        ].confirmed =
+                                            false;
+
+
+                                        renderDocuments();
+
+                                    };
+
+
+                                reader.readAsDataURL(
+                                    file
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+
+            document
+                .querySelectorAll(
+                    ".confirm-doc"
+                )
+                .forEach(
+                    function (
+                        button
+                    ) {
+
+                        button.addEventListener(
+                            "click",
+                            function () {
+
+                                const index =
+                                    Number(
+                                        button.getAttribute(
+                                            "data-index"
+                                        )
+                                    );
+
+
+                                documents[
+                                    index
+                                ].confirmed =
+                                    true;
+
+
+                                renderDocuments();
+
+                            }
+                        );
+
+                    }
+                );
+
+
+            document
+                .querySelectorAll(
+                    ".remove-doc"
+                )
+                .forEach(
+                    function (
+                        button
+                    ) {
+
+                        button.addEventListener(
+                            "click",
+                            function () {
+
+                                const index =
+                                    Number(
+                                        button.getAttribute(
+                                            "data-index"
+                                        )
+                                    );
+
+
+                                documents[
+                                    index
+                                ].file =
+                                    null;
+
+
+                                documents[
+                                    index
+                                ].dataUrl =
+                                    null;
+
+
+                                documents[
+                                    index
+                                ].fileName =
+                                    "";
+
+
+                                documents[
+                                    index
+                                ].confirmed =
+                                    false;
+
+
+                                renderDocuments();
+
+                            }
+                        );
+
+                    }
+                );
+
+        }
+
+
+        /* =================================================
+           CHECK DOCUMENTS
+        ================================================= */
+
+        function checkDocuments() {
+
+            const ready =
+                documents.length > 0 &&
+                documents.every(
+                    function (
+                        item
+                    ) {
+
+                        return (
+                            item.confirmed &&
+                            (
+                                item.file ||
+                                item.dataUrl
+                            )
+                        );
+
+                    }
+                );
+
+
+            const allReady =
+                document.getElementById(
+                    "allReady"
+                );
+
+
+            const button =
+                document.getElementById(
+                    "continueDocumentsButton"
+                );
+
+
+            if (
+                ready
+            ) {
+
+                allReady.classList.add(
+                    "show"
+                );
+
+
+                button.style.display =
+                    "block";
+
+            }
+
+            else {
+
+                allReady.classList.remove(
+                    "show"
+                );
+
+
+                button.style.display =
+                    "none";
+
+            }
+
+        }
+
+
+        /* =================================================
+           CAMERA
+        ================================================= */
+
+        async function openCamera(
+            index
+        ) {
+
+            cameraIndex =
+                index;
+
+
+            capturedImage =
+                null;
+
+
+            document.getElementById(
+                "cameraTitle"
+            ).textContent =
+                "Scan " +
+                documents[
+                    index
+                ].name;
+
+
+            document.getElementById(
+                "camera"
+            ).classList.add(
+                "show"
+            );
+
+
+            try {
+
+                cameraStream =
+                    await navigator
+                        .mediaDevices
+                        .getUserMedia(
+                            {
+                                video: {
+                                    facingMode:
+                                        {
+                                            ideal:
+                                                "environment"
+                                        }
+                                },
+
+                                audio:
+                                    false
+                            }
+                        );
+
+
+                document.getElementById(
+                    "video"
+                ).srcObject =
+                    cameraStream;
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    error
+                );
+
+
+                alert(
+                    "Camera permission was not available. Please use Upload Document."
+                );
+
+
+                closeCamera();
+
+            }
+
+        }
+
+
+        document.getElementById(
+            "capture"
+        ).addEventListener(
+            "click",
+            function () {
+
+                const video =
+                    document.getElementById(
+                        "video"
+                    );
+
+
+                const canvas =
+                    document.getElementById(
+                        "canvas"
+                    );
+
+
+                if (
+                    !video.videoWidth
+                ) {
+
+                    return;
+
+                }
+
+
+                canvas.width =
+                    video.videoWidth;
+
+
+                canvas.height =
+                    video.videoHeight;
+
+
+                canvas
+                    .getContext(
+                        "2d"
+                    )
+                    .drawImage(
+                        video,
+                        0,
+                        0,
+                        canvas.width,
+                        canvas.height
+                    );
+
+
+                capturedImage =
+                    canvas.toDataURL(
+                        "image/jpeg",
+                        0.9
+                    );
+
+
+                video.style.display =
+                    "none";
+
+
+                canvas.style.display =
+                    "block";
+
+
+                document.getElementById(
+                    "usePhoto"
+                ).style.display =
+                    "block";
+
+            }
+        );
+
+
+        document.getElementById(
+            "usePhoto"
+        ).addEventListener(
+            "click",
+            function () {
+
+                if (
+                    cameraIndex < 0 ||
+                    !capturedImage
+                ) {
+
+                    return;
+
+                }
+
+
+                documents[
+                    cameraIndex
+                ].dataUrl =
+                    capturedImage;
+
+
+                documents[
+                    cameraIndex
+                ].file =
+                    null;
+
+
+                documents[
+                    cameraIndex
+                ].fileName =
+                    "Camera Scan.jpg";
+
+
+                documents[
+                    cameraIndex
+                ].confirmed =
+                    false;
+
+
+                closeCamera();
+
+                renderDocuments();
+
+            }
+        );
+
+
+        document.getElementById(
+            "closeCamera"
+        ).addEventListener(
+            "click",
+            closeCamera
+        );
+
+
+        function closeCamera() {
+
+            if (
+                cameraStream
+            ) {
+
+                cameraStream
+                    .getTracks()
+                    .forEach(
+                        function (
+                            track
+                        ) {
+
+                            track.stop();
+
+                        }
+                    );
+
+            }
+
+
+            cameraStream =
+                null;
+
+
+            document.getElementById(
+                "video"
+            ).srcObject =
+                null;
+
+
+            document.getElementById(
+                "camera"
+            ).classList.remove(
+                "show"
+            );
+
+
+            document.getElementById(
+                "video"
+            ).style.display =
+                "block";
+
+
+            document.getElementById(
+                "canvas"
+            ).style.display =
+                "none";
+
+
+            document.getElementById(
+                "usePhoto"
+            ).style.display =
+                "none";
+
+
+            cameraIndex =
+                -1;
+
+
+            capturedImage =
+                null;
+
+        }
+
+
+        /* =================================================
+           DOCUMENTS -> OCR
+        ================================================= */
+
+        document.getElementById(
+            "continueDocumentsButton"
+        ).addEventListener(
+            "click",
+            async function () {
+
+                document.getElementById(
+                    "documentsStep"
+                ).classList.remove(
+                    "active"
+                );
+
+
+                document.getElementById(
+                    "verificationStep"
+                ).classList.add(
+                    "active"
+                );
+
+
+                document.getElementById(
+                    "progress2"
+                ).classList.remove(
+                    "active"
+                );
+
+
+                document.getElementById(
+                    "progress2"
+                ).classList.add(
+                    "done"
+                );
+
+
+                document.getElementById(
+                    "progress3"
+                ).classList.add(
+                    "active"
+                );
+
+
+                await runOCR();
+
+            }
+        );
+
+
+        /* =================================================
+           OCR
+        ================================================= */
+
+        async function runOCR() {
+
+            const processing =
+                document.getElementById(
+                    "processing"
+                );
+
+
+            const box =
+                document.getElementById(
+                    "ocrBox"
+                );
+
+
+            processing.style.display =
+                "block";
+
+
+            box.classList.remove(
+                "show"
+            );
+
+
+            ocrText =
+                "";
+
+
+            try {
+
+                const results =
+                    [];
+
+
+                const confirmed =
+                    documents.filter(
+                        function (
+                            item
+                        ) {
+
+                            return (
+                                item.confirmed &&
+                                (
+                                    item.file ||
+                                    item.dataUrl
+                                )
+                            );
+
+                        }
+                    );
+
+
+                if (
+                    confirmed.length ===
+                    0
+                ) {
+
+                    throw new Error(
+                        "No confirmed image document found."
+                    );
+
+                }
+
+
+                for (
+                    let i = 0;
+                    i < confirmed.length;
+                    i++
+                ) {
+
+                    const item =
+                        confirmed[
+                            i
+                        ];
+
+
+                    processing.textContent =
+                        "🔄 Reading document " +
+                        (i + 1) +
+                        " of " +
+                        confirmed.length +
+                        "...";
+
+
+                    const formData =
+                        new FormData();
+
+
+                    if (
+                        item.file
+                    ) {
+
+                        formData.append(
+                            "document",
+                            item.file,
+                            item.file.name
+                        );
+
+                    }
+
+                    else {
+
+                        const blob =
+                            dataURLToBlob(
+                                item.dataUrl
+                            );
+
+
+                        formData.append(
+                            "document",
+                            blob,
+                            item.fileName ||
+                            "camera-scan.jpg"
+                        );
+
+                    }
+
+
+                    const response =
+                        await fetch(
+                            "http://localhost:5001/api/ocr",
+                            {
+                                method:
+                                    "POST",
+
+                                body:
+                                    formData
+                            }
+                        );
+
+
+                    const result =
+                        await response.json();
+
+
+                    if (
+                        !response.ok ||
+                        !result.success
+                    ) {
+
+                        throw new Error(
+                            result.message ||
+                            "OCR failed."
+                        );
+
+                    }
+
+
+                    if (
+                        result.text
+                    ) {
+
+                        results.push(
+                            result.text.trim()
+                        );
+
+                    }
+
+                }
+
+
+                ocrText =
+                    results.join(
+                        "\n\n--------------------\n\n"
+                    );
+
+
+                if (
+                    !ocrText
+                ) {
+
+                    throw new Error(
+                        "No readable text was detected."
+                    );
+
+                }
+
+
+                processing.style.display =
+                    "none";
+
+
+                document.getElementById(
+                    "ocrText"
+                ).textContent =
+                    ocrText;
+
+
+                box.classList.add(
+                    "show"
+                );
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    error
+                );
+
+
+                processing.textContent =
+                    "❌ " +
+                    error.message;
+
+            }
+
+        }
+
+
+        function dataURLToBlob(
+            dataURL
+        ) {
+
+            const parts =
+                dataURL.split(
+                    ","
+                );
+
+
+            const match =
+                parts[0].match(
+                    /:(.*?);/
+                );
+
+
+            const mime =
+                match[
+                    1
+                ];
+
+
+            const binary =
+                atob(
+                    parts[1]
+                );
+
+
+            const bytes =
+                new Uint8Array(
+                    binary.length
+                );
+
+
+            for (
+                let i = 0;
+                i < binary.length;
+                i++
+            ) {
+
+                bytes[
+                    i
+                ] =
+                    binary.charCodeAt(
+                        i
+                    );
+
+            }
+
+
+            return new Blob(
+                [
+                    bytes
+                ],
+                {
+                    type:
+                        mime
+                }
+            );
+
+        }
+
+
+        /* =================================================
+           OCR CONFIRM
+        ================================================= */
+
+        document.getElementById(
+            "confirmOCR"
+        ).addEventListener(
+            "click",
+            function () {
+
+                document.getElementById(
+                    "ocrBox"
+                ).classList.remove(
+                    "show"
+                );
+
+
+                showMissingInformation();
+
+            }
+        );
+
+
+        /* =================================================
+           OCR EDIT
+        ================================================= */
+
+        document.getElementById(
+            "editOCR"
+        ).addEventListener(
+            "click",
+            function () {
+
+                const box =
+                    document.getElementById(
+                        "ocrText"
+                    );
+
+
+                box.contentEditable =
+                    "true";
+
+
+                box.focus();
+
+
+                box.style.outline =
+                    "2px solid #2563eb";
+
+            }
+        );
+
+
+        /* =================================================
+           MISSING FIELDS
+        ================================================= */
+
+        function getMissingFields() {
+
+            const lower =
+                ocrText.toLowerCase();
+
+
+            const fields =
+                [];
+
+
+            if (
+                serviceName
+                    .toLowerCase()
+                    .includes(
+                        "income"
+                    )
+            ) {
+
+                if (
+                    !/\b\d{10}\b/.test(
+                        lower
+                    )
+                ) {
+
+                    fields.push(
+                        "mobile"
+                    );
+
+                }
+
+
+                if (
+                    !lower.includes(
+                        "income"
+                    ) &&
+                    !lower.includes(
+                        "salary"
+                    )
+                ) {
+
+                    fields.push(
+                        "income"
+                    );
+
+                }
+
+            }
+
+
+            else if (
+                serviceName
+                    .toLowerCase()
+                    .includes(
+                        "bank"
+                    )
+            ) {
+
+                if (
+                    !/\b\d{10}\b/.test(
+                        lower
+                    )
+                ) {
+
+                    fields.push(
+                        "mobile"
+                    );
+
+                }
+
+
+                if (
+                    !lower.includes(
+                        "@"
+                    )
+                ) {
+
+                    fields.push(
+                        "email"
+                    );
+
+                }
+
+
+                if (
+                    !lower.includes(
+                        "occupation"
+                    )
+                ) {
+
+                    fields.push(
+                        "occupation"
+                    );
+
+                }
+
+            }
+
+
+            else {
+
+                if (
+                    !/\b\d{10}\b/.test(
+                        lower
+                    )
+                ) {
+
+                    fields.push(
+                        "mobile"
+                    );
+
+                }
+
+            }
+
+
+            return fields;
+
+        }
+
+
+        function fieldLabel(
+            key
+        ) {
+
+            if (
+                language ===
+                "Telugu"
+            ) {
+
+                if (
+                    key ===
+                    "mobile"
+                ) return "మొబైల్ నంబర్";
+
+
+                if (
+                    key ===
+                    "income"
+                ) return "ఆదాయ వివరాలు";
+
+
+                if (
+                    key ===
+                    "email"
+                ) return "ఈమెయిల్";
+
+
+                if (
+                    key ===
+                    "occupation"
+                ) return "వృత్తి";
+
+            }
+
+
+            if (
+                language ===
+                "Hindi"
+            ) {
+
+                if (
+                    key ===
+                    "mobile"
+                ) return "मोबाइल नंबर";
+
+
+                if (
+                    key ===
+                    "income"
+                ) return "आय विवरण";
+
+
+                if (
+                    key ===
+                    "email"
+                ) return "ईमेल";
+
+
+                if (
+                    key ===
+                    "occupation"
+                ) return "व्यवसाय";
+
+            }
+
+
+            if (
+                language ===
+                "Tamil"
+            ) {
+
+                if (
+                    key ===
+                    "mobile"
+                ) return "மொபைல் எண்";
+
+
+                if (
+                    key ===
+                    "income"
+                ) return "வருமான விவரங்கள்";
+
+
+                if (
+                    key ===
+                    "email"
+                ) return "மின்னஞ்சல்";
+
+
+                if (
+                    key ===
+                    "occupation"
+                ) return "தொழில்";
+
+            }
+
+
+            if (
+                key ===
+                "mobile"
+            ) return "Mobile Number";
+
+
+            if (
+                key ===
+                "income"
+            ) return "Income Details";
+
+
+            if (
+                key ===
+                "email"
+            ) return "Email Address";
+
+
+            if (
+                key ===
+                "occupation"
+            ) return "Occupation";
+
+
+            return key;
+
+        }
+
+
+        /* =================================================
+           MISSING UI
+        ================================================= */
+
+        function showMissingInformation() {
+
+            const fields =
+                getMissingFields();
+
+
+            const card =
+                document.getElementById(
+                    "missingCard"
+                );
+
+
+            const list =
+                document.getElementById(
+                    "missingList"
+                );
+
+
+            const container =
+                document.getElementById(
+                    "missingFields"
+                );
+
+
+            list.innerHTML =
+                "";
+
+
+            container.innerHTML =
+                "";
+
+
+            missingData =
+                {};
+
+
+            if (
+                fields.length ===
+                0
+            ) {
+
+                const li =
+                    document.createElement(
+                        "li"
+                    );
+
+
+                li.textContent =
+                    "No additional information required.";
+
+
+                list.appendChild(
+                    li
+                );
+
+
+                document.getElementById(
+                    "confirmMissingButton"
+                ).disabled =
+                    false;
+
+
+                document.getElementById(
+                    "confirmMissingButton"
+                ).style.display =
+                    "block";
+
+
+                card.classList.add(
+                    "show"
+                );
+
+
+                return;
+
+            }
+
+
+            fields.forEach(
+                function (
+                    key
+                ) {
+
+                    const li =
+                        document.createElement(
+                            "li"
+                        );
+
+
+                    li.textContent =
+                        fieldLabel(
+                            key
+                        );
+
+
+                    list.appendChild(
+                        li
+                    );
+
+
+                    missingData[
+                        key
+                    ] =
+                        "";
+
+
+                    const div =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    div.className =
+                        "missing-field";
+
+
+                    div.innerHTML =
+
+                        '<label>' +
+
+                            fieldLabel(
+                                key
+                            ) +
+
+                        '</label>' +
+
+                        '<div class="input-row">' +
+
+                            '<input ' +
+
+                                'class="missing-input" ' +
+
+                                'id="field-' +
+                                key +
+                                '" ' +
+
+                                'type="text" ' +
+
+                            '>' +
+
+                            '<button ' +
+
+                                'class="field-voice" ' +
+
+                                'data-field="' +
+                                key +
+                                '" ' +
+
+                                'type="button">' +
+
+                                '🎤' +
+
+                            '</button>' +
+
+                        '</div>' +
+
+                        '<div ' +
+
+                            'class="field-status" ' +
+
+                            'id="status-' +
+                            key +
+                            '">' +
+
+                        '</div>';
+
+
+                    container.appendChild(
+                        div
+                    );
+
+                }
+            );
+
+
+            attachMissingEvents();
+
+
+            card.classList.add(
+                "show"
+            );
+
+
+            checkMissing();
+
+        }
+
+
+        function attachMissingEvents() {
+
+            document
+                .querySelectorAll(
+                    ".missing-input"
+                )
+                .forEach(
+                    function (
+                        input
+                    ) {
+
+                        input.addEventListener(
+                            "input",
+                            function () {
+
+                                const key =
+                                    input.id.replace(
+                                        "field-",
+                                        ""
+                                    );
+
+
+                                missingData[
+                                    key
+                                ] =
+                                    input.value.trim();
+
+
+                                checkMissing();
+
+                            }
+                        );
+
+                    }
+                );
+
+
+            document
+                .querySelectorAll(
+                    ".field-voice"
+                )
+                .forEach(
+                    function (
+                        button
+                    ) {
+
+                        button.addEventListener(
+                            "click",
+                            function () {
+
+                                voiceMissingField(
+                                    button.getAttribute(
+                                        "data-field"
+                                    )
+                                );
+
+                            }
+                        );
+
+                    }
+                );
+
+        }
+
+
+        function checkMissing() {
+
+            const keys =
+                Object.keys(
+                    missingData
+                );
+
+
+            const complete =
+                keys.every(
+                    function (
+                        key
+                    ) {
+
+                        return (
+                            missingData[
+                                key
+                            ] &&
+                            missingData[
+                                key
+                            ].trim()
+                        );
+
+                    }
+                );
+
+
+            document.getElementById(
+                "confirmMissingButton"
+            ).disabled =
+                !complete;
+
+        }
+
+
+        /* =================================================
+           VOICE MISSING FIELD
+        ================================================= */
+
+        function voiceMissingField(
+            key
+        ) {
+
+            const SpeechRecognition =
+                window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
+
+
+            if (
+                !SpeechRecognition
+            ) {
+
+                alert(
+                    "Voice recognition is not supported in this browser."
+                );
+
+                return;
+
+            }
+
+
+            const recognition =
+                new SpeechRecognition();
+
+
+            const codes = {
+
+                English:
+                    "en-IN",
+
+                Telugu:
+                    "te-IN",
+
+                Hindi:
+                    "hi-IN",
+
+                Tamil:
+                    "ta-IN"
+
+            };
+
+
+            recognition.lang =
+                codes[
+                    language
+                ] ||
+                "en-IN";
+
+
+            recognition.interimResults =
+                false;
+
+
+            recognition.maxAlternatives =
+                1;
+
+
+            const input =
+                document.getElementById(
+                    "field-" +
+                    key
+                );
+
+
+            const status =
+                document.getElementById(
+                    "status-" +
+                    key
+                );
+
+
+            status.textContent =
+                "🎤 Listening...";
+
+
+            recognition.start();
+
+
+            recognition.onresult =
+                function (
+                    event
+                ) {
+
+                    const value =
+                        event
+                            .results[0][0]
+                            .transcript
+                            .trim();
+
+
+                    input.value =
+                        value;
+
+
+                    missingData[
+                        key
+                    ] =
+                        value;
+
+
+                    status.textContent =
+                        "✅ " +
+                        value;
+
+
+                    checkMissing();
+
+                };
+
+
+            recognition.onerror =
+                function () {
+
+                    status.textContent =
+                        "❌ Please try again.";
+
+                };
+
+        }
+
+
+        /* =================================================
+           CONFIRM MISSING
+        ================================================= */
+
+        document.getElementById(
+            "confirmMissingButton"
+        ).addEventListener(
+            "click",
+            function () {
+
+                const keys =
+                    Object.keys(
+                        missingData
+                    );
+
+
+                const valid =
+                    keys.every(
+                        function (
+                            key
+                        ) {
+
+                            return (
+                                missingData[
+                                    key
+                                ] &&
+                                missingData[
+                                    key
+                                ].trim()
+                            );
+
+                        }
+                    );
+
+
+                if (
+                    !valid
+                ) {
+
+                    return;
+
+                }
+
+
+                localStorage.setItem(
+                    "citizenReadyMissingFields",
+                    JSON.stringify(
+                        missingData
+                    )
+                );
+
+
+                localStorage.setItem(
+                    "citizenReadyOCRText",
+                    ocrText
+                );
+
+
+                document.getElementById(
+                    "confirmMissingButton"
+                ).style.display =
+                    "none";
+
+
+                document.getElementById(
+                    "continueFormButton"
+                ).style.display =
+                    "block";
+
+            }
+        );
+
+
+        /* =================================================
+           ⭐ IMPORTANT:
+           CONNECT TO APPLICATION FORM
+        ================================================= */
+
+        document.getElementById(
+            "continueFormButton"
+        ).addEventListener(
+            "click",
+            function () {
+
+
+                /*
+                 Save everything again.
+                */
+
+                localStorage.setItem(
+                    "citizenReadyOCRText",
+                    ocrText
+                );
+
+
+                localStorage.setItem(
+                    "citizenReadyFormData",
+                    JSON.stringify(
+                        missingData
+                    )
+                );
+
+
+                localStorage.setItem(
+                    "citizenReadyApplicationLanguage",
+                    language
+                );
+
+
+                localStorage.setItem(
+                    "selectedService",
+                    serviceName
+                );
+
+
+                /*
+                 IMPORTANT:
+                 THIS WAS THE MISSING CONNECTION.
+                */
+
+                window.location.href =
+                    "application-form.html";
+
+            }
+        );
+
+
+        /* =================================================
+           VOICE / MANUAL MODE
+        ================================================= */
+
+        document.getElementById(
+            "voiceModeButton"
+        ).addEventListener(
+            "click",
+            function () {
+
+                mode =
+                    "voice";
+
+
+                localStorage.setItem(
+                    "citizenReadyMode",
+                    "voice"
+                );
+
+            }
+        );
+
+
+        document.getElementById(
+            "manualModeButton"
+        ).addEventListener(
+            "click",
+            function () {
+
+                mode =
+                    "manual";
+
+
+                localStorage.setItem(
+                    "citizenReadyMode",
+                    "manual"
+                );
+
+            }
+        );
+
+
+        /* =================================================
+           VOICE LANGUAGE
+        ================================================= */
+
+        document.getElementById(
+            "voiceLanguageButton"
+        ).addEventListener(
+            "click",
+            function () {
+
+                const SpeechRecognition =
+                    window.SpeechRecognition ||
+                    window.webkitSpeechRecognition;
+
+
+                if (
+                    !SpeechRecognition
+                ) {
+
+                    alert(
+                        "Voice recognition is not supported."
+                    );
+
+                    return;
+
+                }
+
+
+                const recognition =
+                    new SpeechRecognition();
+
+
+                const spokenCodes = {
+
+                    English:
+                        "en-IN",
+
+                    Telugu:
+                        "te-IN",
+
+                    Hindi:
+                        "hi-IN",
+
+                    Tamil:
+                        "ta-IN"
+
+                };
+
+
+                recognition.lang =
+                    spokenCodes[
+                        localStorage.getItem(
+                            "citizenReadyLanguage"
+                        ) ||
+                        "English"
+                    ] ||
+                    "en-IN";
+
+
+                recognition.interimResults =
+                    false;
+
+
+                recognition.maxAlternatives =
+                    1;
+
+
+                document.getElementById(
+                    "languageMessage"
+                ).textContent =
+                    "🎤 Listening...";
+
+
+                recognition.start();
+
+
+                recognition.onresult =
+                    function (
+                        event
+                    ) {
+
+                        const spoken =
+                            event
+                                .results[0][0]
+                                .transcript
+                                .toLowerCase();
+
+
+                        if (
+                            spoken.includes(
+                                "telugu"
+                            ) ||
+                            spoken.includes(
+                                "తెలుగు"
+                            )
+                        ) {
+
+                            setLanguage(
+                                "Telugu"
+                            );
+
+                        }
+
+                        else if (
+                            spoken.includes(
+                                "hindi"
+                            ) ||
+                            spoken.includes(
+                                "हिंदी"
+                            )
+                        ) {
+
+                            setLanguage(
+                                "Hindi"
+                            );
+
+                        }
+
+                        else if (
+                            spoken.includes(
+                                "tamil"
+                            ) ||
+                            spoken.includes(
+                                "தமிழ்"
+                            )
+                        ) {
+
+                            setLanguage(
+                                "Tamil"
+                            );
+
+                        }
+
+                        else {
+
+                            setLanguage(
+                                "English"
+                            );
+
+                        }
+
+                    };
+
+            }
+        );
+
+
+        /* =================================================
+           BACK
+        ================================================= */
+
+        document.getElementById(
+            "backButton"
+        ).addEventListener(
+            "click",
+            function () {
+
+                window.location.href =
+                    "service-details.html";
+
+            }
+        );
+
+
+        /* =================================================
+           STARTUP
+        ================================================= */
+
+        console.log(
+            "Citizen Ready application page loaded."
+        );
+
+
+        console.log(
+            "Continue Form connection:"
+        );
+
+
+        console.log(
+            "application.html → application-form.html"
+        );
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

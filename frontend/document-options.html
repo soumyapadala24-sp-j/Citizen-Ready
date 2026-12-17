@@ -1,0 +1,2512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Citizen Ready - Application Ready
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            color:
+                #172033;
+
+            background:
+                #f5f8ff;
+
+        }
+
+
+        /* =================================================
+           PAGE
+        ================================================= */
+
+        .page {
+
+            min-height: 100vh;
+
+            padding:
+                35px 5%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #eef4ff,
+                    #f8fbff
+                );
+
+        }
+
+
+        .container {
+
+            width: 100%;
+
+            max-width:
+                1000px;
+
+            margin:
+                auto;
+
+        }
+
+
+        /* =================================================
+           TOP BAR
+        ================================================= */
+
+        .topbar {
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            gap:
+                15px;
+
+            margin-bottom:
+                25px;
+
+            flex-wrap:
+                wrap;
+
+        }
+
+
+        .top-btn {
+
+            border:
+                1px solid #dbe3f0;
+
+            background:
+                white;
+
+            color:
+                #2563eb;
+
+            padding:
+                11px 16px;
+
+            border-radius:
+                10px;
+
+            font-weight:
+                bold;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        /* =================================================
+           MAIN CARD
+        ================================================= */
+
+        .main-card {
+
+            background:
+                white;
+
+            border-radius:
+                30px;
+
+            padding:
+                40px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,.10);
+
+        }
+
+
+        .icon {
+
+            width:
+                85px;
+
+            height:
+                85px;
+
+            margin:
+                0 auto 20px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                25px;
+
+            background:
+                #dcfce7;
+
+            font-size:
+                45px;
+
+        }
+
+
+        .heading {
+
+            text-align:
+                center;
+
+        }
+
+
+        .heading h1 {
+
+            font-size:
+                36px;
+
+            margin:
+                0 0 10px;
+
+        }
+
+
+        .heading p {
+
+            color:
+                #64748b;
+
+            font-size:
+                17px;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        /* =================================================
+           SUMMARY
+        ================================================= */
+
+        .summary {
+
+            margin-top:
+                30px;
+
+            padding:
+                25px;
+
+            background:
+                #f8fafc;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius:
+                20px;
+
+        }
+
+
+        .summary h2 {
+
+            margin-top:
+                0;
+
+            margin-bottom:
+                18px;
+
+            font-size:
+                22px;
+
+        }
+
+
+        .row {
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                flex-start;
+
+            gap:
+                20px;
+
+            padding:
+                12px 0;
+
+            border-bottom:
+                1px solid #e5e7eb;
+
+        }
+
+
+        .row:last-child {
+
+            border-bottom:
+                none;
+
+        }
+
+
+        .label {
+
+            font-weight:
+                bold;
+
+        }
+
+
+        .value {
+
+            color:
+                #475569;
+
+            text-align:
+                right;
+
+            white-space:
+                pre-wrap;
+
+            word-break:
+                break-word;
+
+        }
+
+
+        /* =================================================
+           OPTIONS
+        ================================================= */
+
+        .options {
+
+            margin-top:
+                30px;
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap:
+                18px;
+
+        }
+
+
+        .option {
+
+            border:
+                2px solid #e5e7eb;
+
+            border-radius:
+                18px;
+
+            padding:
+                25px 15px;
+
+            background:
+                white;
+
+            cursor:
+                pointer;
+
+            text-align:
+                center;
+
+            transition:
+                .25s;
+
+        }
+
+
+        .option:hover {
+
+            transform:
+                translateY(-4px);
+
+            border-color:
+                #2563eb;
+
+            box-shadow:
+                0 15px 35px
+                rgba(37,99,235,.12);
+
+        }
+
+
+        .option-icon {
+
+            font-size:
+                42px;
+
+        }
+
+
+        .option h3 {
+
+            margin:
+                10px 0 8px;
+
+        }
+
+
+        .option p {
+
+            font-size:
+                13px;
+
+            color:
+                #64748b;
+
+            line-height:
+                1.5;
+
+        }
+
+
+        .pdf {
+
+            background:
+                #fff7ed;
+
+        }
+
+
+        .word {
+
+            background:
+                #eff6ff;
+
+        }
+
+
+        .share {
+
+            background:
+                #ecfdf5;
+
+        }
+
+
+        /* =================================================
+           SHARE PANEL
+        ================================================= */
+
+        .share-panel {
+
+            display:
+                none;
+
+            margin-top:
+                25px;
+
+            padding:
+                22px;
+
+            background:
+                #f8fafc;
+
+            border:
+                1px solid #e5e7eb;
+
+            border-radius:
+                18px;
+
+        }
+
+
+        .share-panel.show {
+
+            display:
+                block;
+
+        }
+
+
+        .share-panel h3 {
+
+            margin-top:
+                0;
+
+            margin-bottom:
+                16px;
+
+        }
+
+
+        .share-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3,1fr);
+
+            gap:
+                12px;
+
+        }
+
+
+        .share-btn {
+
+            border:
+                none;
+
+            padding:
+                14px 10px;
+
+            border-radius:
+                12px;
+
+            background:
+                white;
+
+            border:
+                1px solid #dbe3f0;
+
+            color:
+                #172033;
+
+            font-weight:
+                bold;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        .share-btn:hover {
+
+            background:
+                #eff6ff;
+
+            color:
+                #2563eb;
+
+        }
+
+
+        /* =================================================
+           STATUS
+        ================================================= */
+
+        .status {
+
+            display:
+                none;
+
+            margin-top:
+                22px;
+
+            padding:
+                16px;
+
+            border-radius:
+                14px;
+
+            text-align:
+                center;
+
+            font-weight:
+                bold;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        .status.show {
+
+            display:
+                block;
+
+        }
+
+
+        .status.success {
+
+            background:
+                #ecfdf5;
+
+            color:
+                #047857;
+
+        }
+
+
+        .status.error {
+
+            background:
+                #fef2f2;
+
+            color:
+                #b91c1c;
+
+        }
+
+
+        /* =================================================
+           DONE
+        ================================================= */
+
+        .done-area {
+
+            margin-top:
+                30px;
+
+            padding:
+                22px;
+
+            background:
+                #eff6ff;
+
+            border-radius:
+                18px;
+
+            text-align:
+                center;
+
+        }
+
+
+        .done-area p {
+
+            margin-top:
+                0;
+
+            color:
+                #475569;
+
+            line-height:
+                1.6;
+
+        }
+
+
+        .done-btn {
+
+            width:
+                100%;
+
+            border:
+                none;
+
+            padding:
+                16px;
+
+            border-radius:
+                13px;
+
+            background:
+                #2563eb;
+
+            color:
+                white;
+
+            font-size:
+                17px;
+
+            font-weight:
+                bold;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        .done-btn:hover {
+
+            background:
+                #1d4ed8;
+
+        }
+
+
+        /* =================================================
+           THANK YOU
+        ================================================= */
+
+        .thankyou {
+
+            display:
+                none;
+
+            text-align:
+                center;
+
+            padding:
+                45px 20px;
+
+        }
+
+
+        .thankyou.show {
+
+            display:
+                block;
+
+        }
+
+
+        .thankyou-icon {
+
+            font-size:
+                70px;
+
+            margin-bottom:
+                20px;
+
+        }
+
+
+        .thankyou h2 {
+
+            font-size:
+                36px;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .thankyou p {
+
+            color:
+                #64748b;
+
+            font-size:
+                18px;
+
+            line-height:
+                1.8;
+
+            white-space:
+                pre-line;
+
+        }
+
+
+        .home-btn {
+
+            margin-top:
+                25px;
+
+            border:
+                none;
+
+            padding:
+                15px 24px;
+
+            border-radius:
+                12px;
+
+            background:
+                #2563eb;
+
+            color:
+                white;
+
+            font-size:
+                16px;
+
+            font-weight:
+                bold;
+
+            cursor:
+                pointer;
+
+        }
+
+
+        /* =================================================
+           RESPONSIVE
+        ================================================= */
+
+        @media (
+            max-width: 800px
+        ) {
+
+            .options {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .share-grid {
+
+                grid-template-columns:
+                    1fr 1fr;
+
+            }
+
+        }
+
+
+        @media (
+            max-width: 600px
+        ) {
+
+            .main-card {
+
+                padding:
+                    25px 18px;
+
+            }
+
+
+            .heading h1 {
+
+                font-size:
+                    29px;
+
+            }
+
+
+            .row {
+
+                flex-direction:
+                    column;
+
+                gap:
+                    5px;
+
+            }
+
+
+            .value {
+
+                text-align:
+                    left;
+
+            }
+
+
+            .share-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+    <div class="container">
+
+
+        <!-- =================================================
+             TOP BAR
+        ================================================= -->
+
+        <div class="topbar">
+
+
+            <button
+                id="backBtn"
+                class="top-btn"
+                type="button"
+            >
+
+                ← Back
+
+            </button>
+
+
+            <button
+                id="homeBtn"
+                class="top-btn"
+                type="button"
+            >
+
+                🏠 Home
+
+            </button>
+
+
+        </div>
+
+
+        <!-- =================================================
+             MAIN CARD
+        ================================================= -->
+
+        <div
+            id="mainCard"
+            class="main-card"
+        >
+
+
+            <div class="icon">
+
+                ✅
+
+            </div>
+
+
+            <div class="heading">
+
+
+                <h1>
+
+                    Application Ready
+
+                </h1>
+
+
+                <p>
+
+                    Your completed application is ready.
+
+                    <br>
+
+                    Download, share, and finish the process.
+
+                </p>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 SUMMARY
+            ================================================= -->
+
+            <div class="summary">
+
+
+                <h2>
+
+                    📋 Application Summary
+
+                </h2>
+
+
+                <div class="row">
+
+                    <span class="label">
+
+                        Service
+
+                    </span>
+
+
+                    <span
+                        id="service"
+                        class="value"
+                    >
+
+                        —
+
+                    </span>
+
+                </div>
+
+
+                <div class="row">
+
+                    <span class="label">
+
+                        Name
+
+                    </span>
+
+
+                    <span
+                        id="name"
+                        class="value"
+                    >
+
+                        —
+
+                    </span>
+
+                </div>
+
+
+                <div class="row">
+
+                    <span class="label">
+
+                        Date of Birth
+
+                    </span>
+
+
+                    <span
+                        id="dob"
+                        class="value"
+                    >
+
+                        —
+
+                    </span>
+
+                </div>
+
+
+                <div class="row">
+
+                    <span class="label">
+
+                        Address
+
+                    </span>
+
+
+                    <span
+                        id="address"
+                        class="value"
+                    >
+
+                        —
+
+                    </span>
+
+                </div>
+
+
+                <div class="row">
+
+                    <span class="label">
+
+                        Mobile
+
+                    </span>
+
+
+                    <span
+                        id="mobile"
+                        class="value"
+                    >
+
+                        —
+
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="emailRow"
+                    class="row"
+                >
+
+                    <span class="label">
+
+                        Email
+
+                    </span>
+
+
+                    <span
+                        id="email"
+                        class="value"
+                    >
+
+                        —
+
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="occupationRow"
+                    class="row"
+                >
+
+                    <span class="label">
+
+                        Occupation
+
+                    </span>
+
+
+                    <span
+                        id="occupation"
+                        class="value"
+                    >
+
+                        —
+
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="incomeRow"
+                    class="row"
+                >
+
+                    <span class="label">
+
+                        Income
+
+                    </span>
+
+
+                    <span
+                        id="income"
+                        class="value"
+                    >
+
+                        —
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 DOWNLOAD / SHARE OPTIONS
+            ================================================= -->
+
+            <div class="options">
+
+
+                <button
+                    id="pdfBtn"
+                    class="option pdf"
+                    type="button"
+                >
+
+                    <div class="option-icon">
+
+                        📄
+
+                    </div>
+
+
+                    <h3>
+
+                        Download PDF
+
+                    </h3>
+
+
+                    <p>
+
+                        Download the completed
+                        application as PDF.
+
+                    </p>
+
+                </button>
+
+
+                <button
+                    id="wordBtn"
+                    class="option word"
+                    type="button"
+                >
+
+                    <div class="option-icon">
+
+                        📝
+
+                    </div>
+
+
+                    <h3>
+
+                        Download Word
+
+                    </h3>
+
+
+                    <p>
+
+                        Download the completed
+                        application as Word.
+
+                    </p>
+
+                </button>
+
+
+                <button
+                    id="shareMainBtn"
+                    class="option share"
+                    type="button"
+                >
+
+                    <div class="option-icon">
+
+                        📤
+
+                    </div>
+
+
+                    <h3>
+
+                        Share Application
+
+                    </h3>
+
+
+                    <p>
+
+                        WhatsApp, Messages,
+                        Email and more.
+
+                    </p>
+
+                </button>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 SHARE PANEL
+            ================================================= -->
+
+            <div
+                id="sharePanel"
+                class="share-panel"
+            >
+
+
+                <h3>
+
+                    📤 Choose how to share
+
+                </h3>
+
+
+                <div class="share-grid">
+
+
+                    <button
+                        id="whatsappBtn"
+                        class="share-btn"
+                        type="button"
+                    >
+
+                        🟢 WhatsApp
+
+                    </button>
+
+
+                    <button
+                        id="smsBtn"
+                        class="share-btn"
+                        type="button"
+                    >
+
+                        💬 Messages
+
+                    </button>
+
+
+                    <button
+                        id="emailBtn"
+                        class="share-btn"
+                        type="button"
+                    >
+
+                        📧 Email
+
+                    </button>
+
+
+                    <button
+                        id="nativeShareBtn"
+                        class="share-btn"
+                        type="button"
+                    >
+
+                        📤 Other Apps
+
+                    </button>
+
+
+                    <button
+                        id="copyBtn"
+                        class="share-btn"
+                        type="button"
+                    >
+
+                        📋 Copy Details
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 STATUS
+            ================================================= -->
+
+            <div
+                id="status"
+                class="status"
+            ></div>
+
+
+            <!-- =================================================
+                 DONE
+            ================================================= -->
+
+            <div class="done-area">
+
+
+                <p>
+
+                    Finished downloading and sharing?
+
+                    <br>
+
+                    Click <strong>Done</strong> to complete your journey.
+
+                </p>
+
+
+                <button
+                    id="doneBtn"
+                    class="done-btn"
+                    type="button"
+                >
+
+                    ✅ Done
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- =================================================
+             THANK YOU
+        ================================================= -->
+
+        <div
+            id="thankyou"
+            class="thankyou"
+        >
+
+
+            <div class="thankyou-icon">
+
+                🎉❤️
+
+            </div>
+
+
+            <h2>
+
+                Thank You!
+
+            </h2>
+
+
+            <p>
+
+                Your application journey is complete.
+
+                \n\n
+
+                Thank you for using Citizen Ready.
+
+                \n\n
+
+                <strong>
+                    Prepare Before You Go.
+                </strong>
+
+                \n\n
+
+                Smart • Simple • Accessible • Citizen Friendly
+
+            </p>
+
+
+            <button
+                id="finalHomeBtn"
+                class="home-btn"
+                type="button"
+            >
+
+                🏠 Back to Home
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PDF LIBRARY
+====================================================== -->
+
+<script
+src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+</script>
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        /* =================================================
+           LOAD SAVED FORM
+        ================================================= */
+
+        let formData =
+            null;
+
+
+        const saved =
+            localStorage.getItem(
+                "citizenReadyCompleteForm"
+            );
+
+
+        if (
+            saved
+        ) {
+
+            try {
+
+                formData =
+                    JSON.parse(
+                        saved
+                    );
+
+            }
+
+            catch (
+                error
+            ) {
+
+                console.error(
+                    error
+                );
+
+            }
+
+        }
+
+
+        console.log(
+            "Citizen Ready completed form:",
+            formData
+        );
+
+
+        /* =================================================
+           DISPLAY DATA
+        ================================================= */
+
+        if (
+            formData
+        ) {
+
+            document.getElementById(
+                "service"
+            ).textContent =
+                formData.service ||
+                "—";
+
+
+            document.getElementById(
+                "name"
+            ).textContent =
+                formData.name ||
+                "—";
+
+
+            document.getElementById(
+                "dob"
+            ).textContent =
+                formData.dateOfBirth ||
+                "—";
+
+
+            document.getElementById(
+                "address"
+            ).textContent =
+                formData.address ||
+                "—";
+
+
+            document.getElementById(
+                "mobile"
+            ).textContent =
+                formData.mobile ||
+                "—";
+
+
+            document.getElementById(
+                "email"
+            ).textContent =
+                formData.email ||
+                "—";
+
+
+            document.getElementById(
+                "occupation"
+            ).textContent =
+                formData.occupation ||
+                "—";
+
+
+            document.getElementById(
+                "income"
+            ).textContent =
+                formData.income ||
+                "—";
+
+
+            if (
+                !formData.email
+            ) {
+
+                document.getElementById(
+                    "emailRow"
+                ).style.display =
+                    "none";
+
+            }
+
+
+            if (
+                !formData.occupation
+            ) {
+
+                document.getElementById(
+                    "occupationRow"
+                ).style.display =
+                    "none";
+
+            }
+
+
+            if (
+                !formData.income
+            ) {
+
+                document.getElementById(
+                    "incomeRow"
+                ).style.display =
+                    "none";
+
+            }
+
+        }
+
+        else {
+
+            showStatus(
+                "❌ Application data was not found. Please complete the application again.",
+                true
+            );
+
+        }
+
+
+        /* =================================================
+           STATUS
+        ================================================= */
+
+        function showStatus(
+            message,
+            error
+        ) {
+
+            const box =
+                document.getElementById(
+                    "status"
+                );
+
+
+            box.textContent =
+                message;
+
+
+            box.className =
+                "status show " +
+                (
+                    error
+                        ? "error"
+                        : "success"
+                );
+
+        }
+
+
+        /* =================================================
+           FILE NAME
+        ================================================= */
+
+        function safeFileName() {
+
+            return String(
+                (
+                    formData &&
+                    formData.service
+                ) ||
+                "CitizenReady_Application"
+            )
+                .replace(
+                    /[^a-z0-9]+/gi,
+                    "_"
+                )
+                .replace(
+                    /^_+|_+$/g,
+                    ""
+                );
+
+        }
+
+
+        /* =================================================
+           SHARE TEXT
+        ================================================= */
+
+        function getShareText() {
+
+            if (
+                !formData
+            ) {
+
+                return "";
+
+            }
+
+
+            let text =
+                "Citizen Ready\n\n";
+
+
+            text +=
+                "Service: " +
+                (
+                    formData.service ||
+                    ""
+                ) +
+                "\n";
+
+
+            text +=
+                "Name: " +
+                (
+                    formData.name ||
+                    ""
+                ) +
+                "\n";
+
+
+            text +=
+                "Date of Birth: " +
+                (
+                    formData.dateOfBirth ||
+                    ""
+                ) +
+                "\n";
+
+
+            text +=
+                "Address: " +
+                (
+                    formData.address ||
+                    ""
+                ) +
+                "\n";
+
+
+            text +=
+                "Mobile: " +
+                (
+                    formData.mobile ||
+                    ""
+                ) +
+                "\n";
+
+
+            if (
+                formData.email
+            ) {
+
+                text +=
+                    "Email: " +
+                    formData.email +
+                    "\n";
+
+            }
+
+
+            if (
+                formData.occupation
+            ) {
+
+                text +=
+                    "Occupation: " +
+                    formData.occupation +
+                    "\n";
+
+            }
+
+
+            if (
+                formData.income
+            ) {
+
+                text +=
+                    "Income: " +
+                    formData.income +
+                    "\n";
+
+            }
+
+
+            text +=
+                "\nCitizen Ready - Prepare Before You Go";
+
+
+            return text;
+
+        }
+
+
+        /* =================================================
+           PDF
+        ================================================= */
+
+        document.getElementById(
+            "pdfBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+
+                if (
+                    !formData
+                ) {
+
+                    showStatus(
+                        "❌ Application data not found.",
+                        true
+                    );
+
+                    return;
+
+                }
+
+
+                if (
+                    !window.jspdf ||
+                    !window.jspdf.jsPDF
+                ) {
+
+                    showStatus(
+                        "❌ PDF library could not be loaded. Please refresh the page.",
+                        true
+                    );
+
+                    return;
+
+                }
+
+
+                try {
+
+                    const jsPDF =
+                        window.jspdf.jsPDF;
+
+
+                    const pdf =
+                        new jsPDF();
+
+
+                    pdf.setFontSize(
+                        20
+                    );
+
+
+                    pdf.text(
+                        "Citizen Ready",
+                        20,
+                        20
+                    );
+
+
+                    pdf.setFontSize(
+                        15
+                    );
+
+
+                    pdf.text(
+                        String(
+                            formData.service ||
+                            "Application"
+                        ),
+                        20,
+                        32
+                    );
+
+
+                    let y =
+                        48;
+
+
+                    const rows = [
+
+                        [
+                            "Name",
+                            formData.name
+                        ],
+
+                        [
+                            "Date of Birth",
+                            formData.dateOfBirth
+                        ],
+
+                        [
+                            "Address",
+                            formData.address
+                        ],
+
+                        [
+                            "Mobile",
+                            formData.mobile
+                        ],
+
+                        [
+                            "Email",
+                            formData.email
+                        ],
+
+                        [
+                            "Occupation",
+                            formData.occupation
+                        ],
+
+                        [
+                            "Income",
+                            formData.income
+                        ],
+
+                        [
+                            "Purpose",
+                            formData.purpose
+                        ]
+
+                    ];
+
+
+                    rows.forEach(
+                        function (
+                            row
+                        ) {
+
+                            if (
+                                !row[1]
+                            ) {
+
+                                return;
+
+                            }
+
+
+                            pdf.setFont(
+                                "helvetica",
+                                "bold"
+                            );
+
+
+                            pdf.text(
+                                row[0] + ":",
+                                20,
+                                y
+                            );
+
+
+                            pdf.setFont(
+                                "helvetica",
+                                "normal"
+                            );
+
+
+                            const lines =
+                                pdf.splitTextToSize(
+                                    String(
+                                        row[1]
+                                    ),
+                                    125
+                                );
+
+
+                            pdf.text(
+                                lines,
+                                65,
+                                y
+                            );
+
+
+                            y +=
+                                Math.max(
+                                    8,
+                                    lines.length * 6
+                                );
+
+
+                            if (
+                                y >
+                                270
+                            ) {
+
+                                pdf.addPage();
+
+                                y =
+                                    20;
+
+                            }
+
+                        }
+                    );
+
+
+                    pdf.setFontSize(
+                        9
+                    );
+
+
+                    pdf.text(
+                        "Citizen Ready - Prepare Before You Go",
+                        20,
+                        285
+                    );
+
+
+                    pdf.save(
+                        safeFileName() +
+                        ".pdf"
+                    );
+
+
+                    showStatus(
+                        "✅ PDF downloaded successfully.",
+                        false
+                    );
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    console.error(
+                        error
+                    );
+
+
+                    showStatus(
+                        "❌ PDF generation failed.",
+                        true
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =================================================
+           WORD
+        ================================================= */
+
+        document.getElementById(
+            "wordBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+
+                if (
+                    !formData
+                ) {
+
+                    showStatus(
+                        "❌ Application data not found.",
+                        true
+                    );
+
+                    return;
+
+                }
+
+
+                let text =
+                    "CITIZEN READY\n\n";
+
+
+                text +=
+                    "Service: " +
+                    (
+                        formData.service ||
+                        ""
+                    ) +
+                    "\n\n";
+
+
+                text +=
+                    "Name: " +
+                    (
+                        formData.name ||
+                        ""
+                    ) +
+                    "\n";
+
+
+                text +=
+                    "Date of Birth: " +
+                    (
+                        formData.dateOfBirth ||
+                        ""
+                    ) +
+                    "\n";
+
+
+                text +=
+                    "Address: " +
+                    (
+                        formData.address ||
+                        ""
+                    ) +
+                    "\n";
+
+
+                text +=
+                    "Mobile: " +
+                    (
+                        formData.mobile ||
+                        ""
+                    ) +
+                    "\n";
+
+
+                if (
+                    formData.email
+                ) {
+
+                    text +=
+                        "Email: " +
+                        formData.email +
+                        "\n";
+
+                }
+
+
+                if (
+                    formData.occupation
+                ) {
+
+                    text +=
+                        "Occupation: " +
+                        formData.occupation +
+                        "\n";
+
+                }
+
+
+                if (
+                    formData.income
+                ) {
+
+                    text +=
+                        "Income: " +
+                        formData.income +
+                        "\n";
+
+                }
+
+
+                text +=
+                    "\nCitizen Ready - Prepare Before You Go";
+
+
+                const blob =
+                    new Blob(
+                        [
+                            text
+                        ],
+                        {
+                            type:
+                                "application/msword"
+                        }
+                    );
+
+
+                const url =
+                    URL.createObjectURL(
+                        blob
+                    );
+
+
+                const link =
+                    document.createElement(
+                        "a"
+                    );
+
+
+                link.href =
+                    url;
+
+
+                link.download =
+                    safeFileName() +
+                    ".doc";
+
+
+                document.body.appendChild(
+                    link
+                );
+
+
+                link.click();
+
+
+                link.remove();
+
+
+                URL.revokeObjectURL(
+                    url
+                );
+
+
+                showStatus(
+                    "✅ Word document downloaded successfully.",
+                    false
+                );
+
+            }
+        );
+
+
+        /* =================================================
+           OPEN SHARE PANEL
+        ================================================= */
+
+        document.getElementById(
+            "shareMainBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+                document
+                    .getElementById(
+                        "sharePanel"
+                    )
+                    .classList.toggle(
+                        "show"
+                    );
+
+            }
+        );
+
+
+        /* =================================================
+           WHATSAPP
+        ================================================= */
+
+        document.getElementById(
+            "whatsappBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+                const text =
+                    encodeURIComponent(
+                        getShareText()
+                    );
+
+
+                window.open(
+                    "https://wa.me/?text=" +
+                    text,
+                    "_blank"
+                );
+
+
+                showStatus(
+                    "✅ WhatsApp sharing opened.",
+                    false
+                );
+
+            }
+        );
+
+
+        /* =================================================
+           SMS
+        ================================================= */
+
+        document.getElementById(
+            "smsBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+                const body =
+                    encodeURIComponent(
+                        getShareText()
+                    );
+
+
+                window.location.href =
+                    "sms:?body=" +
+                    body;
+
+            }
+        );
+
+
+        /* =================================================
+           EMAIL
+        ================================================= */
+
+        document.getElementById(
+            "emailBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+                const subject =
+                    encodeURIComponent(
+                        "Citizen Ready - " +
+                        (
+                            formData
+                                ?
+                                formData.service ||
+                                "Application"
+                                :
+                                "Application"
+                        )
+                    );
+
+
+                const body =
+                    encodeURIComponent(
+                        getShareText()
+                    );
+
+
+                window.location.href =
+                    "mailto:?subject=" +
+                    subject +
+                    "&body=" +
+                    body;
+
+            }
+        );
+
+
+        /* =================================================
+           NATIVE SHARE
+        ================================================= */
+
+        document.getElementById(
+            "nativeShareBtn"
+        ).addEventListener(
+            "click",
+            async function () {
+
+                if (
+                    !formData
+                ) {
+
+                    return;
+
+                }
+
+
+                const text =
+                    getShareText();
+
+
+                if (
+                    navigator.share
+                ) {
+
+                    try {
+
+                        await navigator.share(
+                            {
+
+                                title:
+                                    "Citizen Ready - " +
+                                    (
+                                        formData.service ||
+                                        "Application"
+                                    ),
+
+                                text:
+                                    text
+
+                            }
+                        );
+
+
+                        showStatus(
+                            "✅ Share completed.",
+                            false
+                        );
+
+                    }
+
+                    catch (
+                        error
+                    ) {
+
+                        if (
+                            error &&
+                            error.name ===
+                            "AbortError"
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        showStatus(
+                            "❌ Sharing could not be completed.",
+                            true
+                        );
+
+                    }
+
+                }
+
+                else {
+
+                    showStatus(
+                        "ℹ️ Native sharing is not available in this browser. Use WhatsApp, Messages, Email or Copy Details.",
+                        false
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =================================================
+           COPY
+        ================================================= */
+
+        document.getElementById(
+            "copyBtn"
+        ).addEventListener(
+            "click",
+            async function () {
+
+                const text =
+                    getShareText();
+
+
+                try {
+
+                    await navigator
+                        .clipboard
+                        .writeText(
+                            text
+                        );
+
+
+                    showStatus(
+                        "✅ Application details copied successfully.",
+                        false
+                    );
+
+                }
+
+                catch (
+                    error
+                ) {
+
+                    showStatus(
+                        "❌ Could not copy the details.",
+                        true
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =================================================
+           DONE BUTTON
+        ================================================= */
+
+        document.getElementById(
+            "doneBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+                /*
+                 Hide application card.
+                */
+
+                document.getElementById(
+                    "mainCard"
+                ).style.display =
+                    "none";
+
+
+                /*
+                 Show Thank You only NOW.
+                */
+
+                document.getElementById(
+                    "thankyou"
+                ).classList.add(
+                    "show"
+                );
+
+
+                window.scrollTo(
+                    {
+                        top:
+                            0,
+
+                        behavior:
+                            "smooth"
+                    }
+                );
+
+            }
+        );
+
+
+        /* =================================================
+           BACK
+        ================================================= */
+
+        document.getElementById(
+            "backBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+                window.location.href =
+                    "application-form.html";
+
+            }
+        );
+
+
+        /* =================================================
+           HOME
+        ================================================= */
+
+        document.getElementById(
+            "homeBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+                window.location.href =
+                    "index.html";
+
+            }
+        );
+
+
+        document.getElementById(
+            "finalHomeBtn"
+        ).addEventListener(
+            "click",
+            function () {
+
+                window.location.href =
+                    "index.html";
+
+            }
+        );
+
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>
